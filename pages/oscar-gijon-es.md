@@ -4,6 +4,7 @@ title: "Oscar Gijón · Desarrollo, innovación y diseño"
 description: "Desarrollador de software y perfil de innovación digital. Conecto desarrollo, datos y diseño para llevar retos complejos desde el análisis hasta soluciones útiles."
 permalink: /oscar-gijon-es/
 lang: es
+image: /assets/images/personal/oscar_2026.webp
 translation_url: /oscar-gijon/
 menu_title: Oscar
 menu_order: 2

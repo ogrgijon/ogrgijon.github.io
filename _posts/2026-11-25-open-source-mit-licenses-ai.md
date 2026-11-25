@@ -12,8 +12,6 @@ translation_url: /es/journal/2026/11/25/ventajas-opensource/
 permalink: /journal/2026/11/25/open-source-mit-licenses-ai/
 ---
 
-# Open Source, MIT Licenses, and AI: Opening Up to Grow
-
 What would Linux, Android, or much of the internet look like if they had been built as entirely closed products?
 
 They would probably exist. But they might not have spread so far, so quickly, or into so many different uses.

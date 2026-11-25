@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#f7f6f2">
   <link rel="icon" type="image/svg+xml" href="{{ '/logo.svg' | relative_url }}">
   {% seo %}
+  {% if page.translation_url %}
+  <link rel="alternate" hreflang="{{ page.lang | default: site.lang | default: 'en' }}" href="{{ page.url | absolute_url }}">
+  {% if page.lang == 'es' %}<link rel="alternate" hreflang="en" href="{{ page.translation_url | absolute_url }}">{% else %}<link rel="alternate" hreflang="es" href="{{ page.translation_url | absolute_url }}">{% endif %}
+  {% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if page.reading_room %}<link rel="stylesheet" href="{{ '/assets/css/reading-room.css' | relative_url }}">{% endif %}
   {% if page.tradition_page %}<link rel="stylesheet" href="{{ '/assets/css/tradition.css' | relative_url }}">{% endif %}
@@ -13,7 +17,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{% if page.lang == 'es' %}Saltar al contenido{% else %}Skip to content{% endif %}</a>
   {% assign locale_root = '' %}{% if page.lang == 'es' %}{% assign locale_root = '/es' %}{% endif %}
   {% include header.html %}
   <main id="main">{{ content }}</main>

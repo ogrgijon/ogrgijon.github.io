@@ -2,7 +2,7 @@
   --project-ink: #151C1C;
   --project-muted: #697270;
   --project-line: #dcded8;
-  --project-accent: #bd573a;
+  --project-accent: #a34228;
   --project-panel: #e8e5dc;
   max-width: 920px;
 }
@@ -183,10 +183,10 @@
   align-items: center;
   gap: .8rem;
   padding: 1rem 1.7rem;
-  border: 1px solid #bd573a;
+  border: 1px solid #a34228;
   border-radius: 2px;
   background: #fff;
-  color: #bd573a;
+  color: #a34228;
   font-size: .95rem;
   font-weight: 700;
   text-decoration: none;
@@ -197,7 +197,7 @@
   transform: translateY(-3px);
   border-color: #151c1c;
   background: #f5e4dc;
-  color: #bd573a;
+  color: #a34228;
   text-decoration: none;
 }
 
@@ -284,7 +284,7 @@
 .project-detail a {
   color: var(--project-accent);
   text-decoration: underline;
-  text-decoration-color: #bd573a66;
+  text-decoration-color: #a3422866;
   text-underline-offset: 4px;
 }
 

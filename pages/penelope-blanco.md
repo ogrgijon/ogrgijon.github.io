@@ -4,6 +4,7 @@ title: "Penélope Blanco · Engineering, science and education"
 description: "Industrial chemical and mechanical engineer, mathematics teacher and laboratory technician. A profile connecting engineering, science, processes and education."
 permalink: /penelope-blanco/
 lang: en
+image: /assets/images/personal/penelope_2026.webp
 translation_url: /penelope-blanco-es/
 menu_title: Penélope
 menu_order: 3

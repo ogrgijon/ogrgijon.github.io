@@ -25,7 +25,7 @@ El problema es que el debate suele mezclar dos cosas distintas: la compra de un 
 
 Los distribuidores europeos ofrecen ventajas reales: disponibilidad más rápida, trazabilidad, documentación y garantías. Para muchos proyectos profesionales, esas diferencias justifican el precio. Sin embargo, para quien necesita solo unas pocas unidades, el coste puede ser decisivo, sobre todo cuando no existe una alternativa local comparable.
 
-**La innovación empieza cuando puedes permitirte equivocarte.**
+<p class="article-takeaway"><strong>La innovación empieza cuando puedes permitirte equivocarte.</strong></p>
 
 Un motor barato permite ensayar un movimiento. Un sensor permite comprobar una hipótesis. Una placa de desarrollo puede terminar en un cajón después de una tarde de pruebas; también puede enseñar lo suficiente para que el siguiente diseño sea mejor. Si cada intento cuesta varias veces más, habrá menos intentos y menos aprendizaje práctico.
 
@@ -45,7 +45,7 @@ No se trata de defender una plataforma concreta ni de negar los problemas asocia
 
 Una política industrial sólida debería trabajar en ambos frentes: controles y obligaciones proporcionados para los productos importados y condiciones que hagan posible fabricar y distribuir alternativas aquí. Eso implica apoyar las capacidades productivas, facilitar el acceso a componentes y mejorar la oferta para quienes compran pocas unidades. Poner barreras, por sí solo, no crea fabricantes.
 
-**La soberanía tecnológica no consiste en dificultar que compremos fuera. Consiste en conseguir que algún día podamos fabricar aquí.**
+<p class="article-takeaway"><strong>La soberanía tecnológica no consiste en dificultar que compremos fuera. Consiste en conseguir que algún día podamos fabricar aquí.</strong></p>
 
 ## Que empezar no sea un lujo
 
@@ -55,7 +55,7 @@ Antes de una empresa hay una idea. Antes de una fábrica hay un primer diseño. 
 
 La protección del comercio y la seguridad de los consumidores importan. También importa no encarecer innecesariamente el aprendizaje y la experimentación que pueden contribuir a construir la industria que todavía nos falta.
 
-**No encarezcamos el camino hacia la industria que España necesita construir.**
+<p class="article-takeaway"><strong>No encarezcamos el camino hacia la industria que España necesita construir.</strong></p>
 
 ### Fuentes
 

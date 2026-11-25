@@ -1,9 +1,10 @@
 ---
 layout: page
 title: "Oscar Gijón · Development, innovation and design"
-description: ""
+description: "Developer and digital innovator connecting software, data and design to turn complex challenges into useful solutions."
 permalink: /oscar-gijon/
 lang: en
+image: /assets/images/personal/oscar_2026.webp
 translation_url: /oscar-gijon-es/
 menu_title: Oscar
 menu_order: 2

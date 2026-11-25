@@ -4,6 +4,7 @@ title: "Penélope Blanco · Ingeniería, ciencia y educación"
 description: "Ingeniera industrial con formación en química y mecánica, experiencia docente y base de laboratorio. Conecto análisis de procesos, ciencia y comunicación para aportar rigor y claridad."
 permalink: /penelope-blanco-es/
 lang: es
+image: /assets/images/personal/penelope_2026.webp
 translation_url: /penelope-blanco/
 menu_title: Penélope
 menu_order: 3

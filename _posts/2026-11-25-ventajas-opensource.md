@@ -12,8 +12,6 @@ translation_url: /journal/2026/11/25/open-source-mit-licenses-ai/
 permalink: /es/journal/2026/11/25/ventajas-opensource/
 ---
 
-# *Open Source*, licencias MIT e inteligencia artificial: abrir para crecer
-
 ¿Qué habría sido de Linux, Android o buena parte de internet si hubieran nacido como productos completamente cerrados?
 
 Probablemente existirían, pero difícilmente habrían llegado tan lejos, tan deprisa y con tantos usos distintos.
