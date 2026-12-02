@@ -14,6 +14,12 @@
   {% if page.reading_room %}<link rel="stylesheet" href="{{ '/assets/css/reading-room.css' | relative_url }}">{% endif %}
   {% if page.tradition_page %}<link rel="stylesheet" href="{{ '/assets/css/tradition.css' | relative_url }}">{% endif %}
   {% if page.github_project or page.url contains '/projects/' %}<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">{% endif %}
+  {% if page.layout == 'article' %}
+  <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="{{ '/assets/js/article-enhancements.js' | relative_url }}"></script>
+  {% endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 </head>
 <body>
