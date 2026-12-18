@@ -1,9 +1,25 @@
 ---
 layout: default
 ---
-<div class="page-shell page-content{% if page.github_project %} project-detail{% endif %}{% if page.reading_room %} reading-room{% endif %}{% if page.tradition_page %} tradition-page{% endif %}{% if page.reading_article %} reading-article{% endif %}{% if page.about_page %} about-page{% endif %}">
+<div class="page-shell page-content{% if page.github_project %} project-detail{% endif %}{% if page.theme %} theme-{{ page.theme }}{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}{% if page.reading_room %} reading-room{% endif %}{% if page.tradition_page %} tradition-page{% endif %}{% if page.reading_article %} reading-article{% endif %}{% if page.about_page %} about-page{% endif %}">
   {% assign content_has_h1 = false %}{% if content contains '<h1' %}{% assign content_has_h1 = true %}{% endif %}
-  {% if page.kicker or page.description or content_has_h1 == false %}
+  {% if page.github_project %}
+  <header class="page-header project-header">
+    <div class="project-header__brand">
+      <img src="{{ page.project_logo | default: '/assets/images/project-placeholder.svg' | relative_url }}" alt="{{ page.project_logo_alt | default: '' | escape }}" width="64" height="64" loading="eager">
+      <p class="eyebrow">{% if page.lang == 'es' %}Proyecto{% else %}Project{% endif %} · {{ page.language | default: "Desarrollo" | escape }}</p>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% if page.repository %}
+    <div class="project-header__actions">
+      <a class="button button--dark" href="https://github.com/{{ page.repository }}">{% if page.lang == 'es' %}Accede al repositorio{% else %}View the repository{% endif %} <span aria-hidden="true">↗</span></a>
+      <a class="project-header__more" href="#overview">{% if page.lang == 'es' %}Saber más{% else %}Learn more{% endif %} <span aria-hidden="true">›</span></a>
+      <span class="project-header__repo">{{ page.repository | escape }}</span>
+    </div>
+    {% endif %}
+  </header>
+  {% elsif page.kicker or page.description or content_has_h1 == false %}
   <header class="page-header">
     {% if page.kicker %}<p class="eyebrow">{{ page.kicker }}</p>{% endif %}
     {% unless content_has_h1 %}{% if page.about_page %}
@@ -22,16 +38,8 @@ layout: default
     <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" loading="eager">
   </figure>
   {% endif %}
-  {% if page.github_project %}
+  {% if page.github_project and page.project_visual or page.project_gallery %}
   <section class="project-showcase{% if page.project_gallery %} project-showcase--gallery{% endif %}" aria-label="{% if page.lang == 'es' %}Imágenes del proyecto {{ page.title | escape }}{% else %}{{ page.title | escape }} project visuals{% endif %}">
-    <div class="project-showcase__brand">
-      {% if page.project_logo %}
-      <img src="{{ page.project_logo }}" alt="{{ page.project_logo_alt | default: page.title | escape }}" loading="eager">
-      {% else %}
-      <img src="{{ '/assets/images/project-placeholder.svg' | relative_url }}" alt="" loading="eager">
-      {% endif %}
-      <div><span class="eyebrow">PROYECTO · {{ page.language | default: "DESARROLLO" | escape }}</span><span class="project-showcase__repo">{{ page.repository | default: "OGRGijón" | escape }}</span></div>
-    </div>
     {% if page.project_visual %}
     <figure class="project-showcase__visual">
       <img src="{{ page.project_visual }}" alt="{{ page.project_visual_alt | default: page.title | escape }}" loading="eager">
@@ -39,24 +47,37 @@ layout: default
     </figure>
     {% endif %}
     {% if page.project_gallery %}
-    <div class="project-showcase__gallery">
+    <div class="project-showcase__gallery{% if page.project_gallery.size == 1 %} project-showcase__gallery--single{% endif %}" tabindex="0" role="group" aria-label="{% if page.lang == 'es' %}Galería de imágenes{% else %}Image gallery{% endif %}">
       {% for visual in page.project_gallery %}
-      <figure><img src="{{ visual.src }}" alt="{{ visual.alt | escape }}" loading="lazy"></figure>
+      <figure><img src="{{ visual.src }}" alt="{{ visual.alt | escape }}" loading="lazy" decoding="async">{% if visual.caption %}<figcaption>{{ visual.caption | escape }}</figcaption>{% endif %}</figure>
       {% endfor %}
     </div>
     {% endif %}
-    {% if page.repository %}
-    <a class="project-showcase__cta" href="https://github.com/{{ page.repository }}">{% if page.lang == 'es' %}Accede al repositorio{% else %}View the repository{% endif %} <span aria-hidden="true">↗</span></a>
-    {% endif %}
   </section>
   {% endif %}
-  {% if page.reading_article %}<article class="reading-note">{% endif %}
-  {{ content }}
-  {% if page.reading_article %}</article>{% endif %}
   {% if page.github_project and page.repository %}
-  <div class="project-footer-cta">
-    <a href="https://github.com/{{ page.repository }}">{% if page.lang == 'es' %}Accede al repositorio{% else %}View the repository{% endif %} <span aria-hidden="true">↗</span></a>
-  </div>
+  <dl class="product-specs">
+    <div><dt>{% if page.lang == 'es' %}Tecnología{% else %}Built with{% endif %}</dt><dd>{{ page.language | default: "—" | escape }}</dd></div>
+    <div><dt>{% if page.lang == 'es' %}Disponible en{% else %}Available on{% endif %}</dt><dd>GitHub</dd></div>
+    <div><dt>{% if page.lang == 'es' %}Repositorio{% else %}Repository{% endif %}</dt><dd><a href="https://github.com/{{ page.repository }}">{{ page.repository | escape }}</a></dd></div>
+  </dl>
   {% endif %}
+  {% if page.github_project and page.repository %}
+  <nav class="product-nav" aria-label="{{ page.title | escape }}">
+    {% assign nav_words = page.title | split: " " %}<span class="product-nav__name"><span>{{ nav_words[0] | escape }}</span>{% if nav_words.size > 1 %} {{ nav_words | shift | join: " " | escape }}{% endif %}</span>
+    <a class="product-nav__cta" href="https://github.com/{{ page.repository }}">{% if page.lang == 'es' %}Repositorio{% else %}Repository{% endif %}</a>
+  </nav>
+  {% endif %}
+  {% if page.reading_article %}<article class="reading-note">{% endif %}
+  {% if page.github_project %}
+  {% assign product_body = content | replace_first: '<h1', '<h2' | replace_first: '</h1>', '</h2>' %}
+  {% assign product_parts = product_body | split: '<h2' %}
+  {% for part in product_parts %}{% if forloop.first %}{{ part }}{% else %}
+  <section class="product-section{% if forloop.index == 2 %} product-section--intro{% endif %}{% if forloop.last %} product-section--closing{% endif %}{% if part contains '<ul' %} product-section--features{% endif %}"{% if forloop.index == 2 %} id="overview"{% endif %}>
+    <h2{{ part }}{% if forloop.last and page.repository %}
+    <div class="product-cta"><a class="button button--dark" href="https://github.com/{{ page.repository }}">{% if page.lang == 'es' %}Accede al repositorio{% else %}View the repository{% endif %} <span aria-hidden="true">↗</span></a></div>{% endif %}
+  </section>{% endif %}{% endfor %}
+  {% else %}{{ content }}{% endif %}
+  {% if page.reading_article %}</article>{% endif %}
   {% include article-share.html %}
 </div>

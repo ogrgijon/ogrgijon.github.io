@@ -4,7 +4,7 @@ subtitle: "Fusion is still experimental, but the electrification of steelmaking,
 date: 2026-12-03
 category: TECHNOLOGY
 description: "Decarbonising energy-intensive industries requires abundant, firm and renewable electricity. Fusion could expand that supply in the future."
-image: /assets/images/tokamak-leaf-industrial-energy.png
+image: /assets/images/tokamak-leaf-industrial-energy.webp
 image_alt: "Abstract plasma ring connected by electrical lines to a geometric industrial structure"
 image_caption: "Fusion research and industrial electrification converge on the same question: how to secure competitive, low-carbon electricity."
 lang: en

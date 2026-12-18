@@ -4,7 +4,7 @@ subtitle: "La IA acorta el ciclo de imitación. La ventaja duradera dependerá d
 date: 2026-11-11
 category: INTELIGENCIA ARTIFICIAL
 description: "La inteligencia artificial acelera la copia y la sustitución de productos. El gobierno del dato y el know-how pueden convertirse en la ventaja competitiva más difícil de replicar."
-image: /assets/images/data-governance-know-how.png
+image: /assets/images/data-governance-know-how.webp
 image_alt: "Un libro abierto del que brotan ramas de datos alrededor de un núcleo geométrico terracota"
 image_caption: "El conocimiento acumulado cobra valor cuando se organiza y se gobierna."
 lang: es

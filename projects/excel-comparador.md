@@ -1,5 +1,6 @@
 ---
 layout: page
+theme: sage
 title: "Excel Comparador"
 description: "Make spreadsheet changes visible and turn tedious reviews into a repeatable, adaptable workflow."
 permalink: /projects/excel-comparador/
@@ -11,6 +12,9 @@ language: Python
 project_mark: "XLS"
 project_logo: "https://raw.githubusercontent.com/ogrgijon/excel-comparador/main/ICON.png"
 project_logo_alt: "Excel Comparador icon"
+project_visual: "/assets/images/projects/excel-comparador.svg"
+project_visual_alt: "Animation: two spreadsheet versions are scanned and the differing cells light up"
+project_visual_caption: "Two versions go in; the cells that changed light up."
 ---
 
 # When two files look the same, but are not

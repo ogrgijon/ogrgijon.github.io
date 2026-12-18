@@ -4,7 +4,7 @@ subtitle: "La fusión todavía es experimental, pero la electrificación de la s
 date: 2026-12-03
 category: TECNOLOGÍA
 description: "La descarbonización de las industrias electrointensivas exige electricidad renovable, abundante y firme. La fusión podría ampliar esa oferta en el futuro."
-image: /assets/images/tokamak-leaf-industrial-energy.png
+image: /assets/images/tokamak-leaf-industrial-energy.webp
 image_alt: "Anillo abstracto de plasma conectado mediante líneas eléctricas con una estructura industrial geométrica"
 image_caption: "La investigación en fusión y la electrificación industrial convergen en una misma cuestión: cómo disponer de electricidad competitiva y baja en carbono."
 lang: es

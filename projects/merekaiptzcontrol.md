@@ -1,5 +1,6 @@
 ---
 layout: page
+theme: dusk
 title: "Merekai PTZ Control"
 description: "Make PTZ camera control more direct, with precise framing for venues, events and productions."
 permalink: /projects/merekaiptzcontrol/

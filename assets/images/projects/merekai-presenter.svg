@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="A full-screen slideshow with a control panel queue">
+<style>
+text{font-family:system-ui,Segoe UI,sans-serif}
+.s{opacity:0;animation:fade 12s infinite}
+.s1{animation-delay:-1.5s}.s2{animation-delay:2.5s}.s3{animation-delay:6.5s}
+@keyframes fade{0%{opacity:0}6%,30%{opacity:1}38%,100%{opacity:0}}
+.zoom{animation:kb 4s linear infinite;transform-origin:center}
+@keyframes kb{0%{transform:scale(1)}33%{transform:scale(1.07)}100%{transform:scale(1.07)}}
+.ov{opacity:0;animation:ov 12s infinite}
+.ov1{animation-delay:-1.5s}.o2{animation-delay:2.5s}.o3{animation-delay:6.5s}
+@keyframes ov{0%,8%{opacity:0;transform:translateY(14px)}14%,28%{opacity:1;transform:none}34%,100%{opacity:0}}
+.prog{transform-origin:left;animation:prog 4s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.q{opacity:.45;animation:q 12s infinite}.q{animation-delay:-1.5s}.q2{animation-delay:2.5s}.q3{animation-delay:6.5s}
+@keyframes q{0%{opacity:1;stroke:#a34228}30%{opacity:1;stroke:#a34228}34%,100%{opacity:.45;stroke:#151C1C}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.s1,.ov1{opacity:1}}
+</style>
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a3a"/><stop offset="1" stop-color="#a34228"/></linearGradient>
+<linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#151C1C"/><stop offset="1" stop-color="#f0a184"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b872"/><stop offset="1" stop-color="#3a2a4a"/></linearGradient>
+<clipPath id="scr"><rect x="150" y="50" width="900" height="460" rx="8"/></clipPath>
+</defs>
+<rect width="1200" height="675" fill="#eeece5"/>
+<rect x="136" y="36" width="928" height="488" rx="16" fill="#151C1C"/>
+<g clip-path="url(#scr)">
+<g class="s s1"><g class="zoom"><rect x="150" y="50" width="900" height="460" fill="url(#a)"/><circle cx="820" cy="190" r="70" fill="#f7f6f2" opacity=".85"/><path d="M150 420L350 270l160 130 190-160 350 220v50H150z" fill="#0e1414" opacity=".65"/></g></g>
+<g class="s s2"><g class="zoom"><rect x="150" y="50" width="900" height="460" fill="url(#b)"/><circle cx="360" cy="280" r="150" fill="none" stroke="#f7f6f2" stroke-width="3" opacity=".5"/><circle cx="360" cy="280" r="100" fill="none" stroke="#f7f6f2" stroke-width="3" opacity=".5"/><circle cx="360" cy="280" r="50" fill="#f7f6f2" opacity=".8"/><path d="M600 150h330M600 200h250M600 250h300" stroke="#f7f6f2" stroke-width="10" opacity=".35" stroke-linecap="round"/></g></g>
+<g class="s s3"><g class="zoom"><rect x="150" y="50" width="900" height="460" fill="url(#c)"/><path d="M150 380c150-60 250-60 400 0s250 60 500-20v170H150z" fill="#151C1C" opacity=".55"/><circle cx="600" cy="270" r="60" fill="#f7f6f2" opacity=".9"/></g></g>
+<g class="ov ov1"><rect x="190" y="400" width="360" height="74" rx="6" fill="#151C1C" opacity=".82"/><text x="214" y="446" font-size="30" fill="#f7f6f2" font-weight="600">Opening night</text></g>
+<g class="ov o2"><rect x="190" y="400" width="360" height="74" rx="6" fill="#151C1C" opacity=".82"/><text x="214" y="446" font-size="30" fill="#f0a184" font-weight="600">Gallery · Room 2</text></g>
+<g class="ov o3"><rect x="190" y="400" width="360" height="74" rx="6" fill="#151C1C" opacity=".82"/><text x="214" y="446" font-size="30" fill="#f7f6f2" font-weight="600">Next: sunset reel</text></g>
+</g>
+<rect x="560" y="524" width="80" height="16" fill="#151C1C"/><rect x="480" y="540" width="240" height="10" rx="5" fill="#151C1C"/>
+<rect x="150" y="574" width="900" height="76" rx="14" fill="#f7f6f2" stroke="#151C1C" stroke-opacity=".18"/>
+<circle cx="190" cy="612" r="18" fill="#a34228"/><path d="M184 603l16 9-16 9z" fill="#fff"/>
+<rect x="232" y="606" width="220" height="12" rx="6" fill="#151C1C" opacity=".12"/><rect class="prog" x="232" y="606" width="220" height="12" rx="6" fill="#a34228"/>
+<g fill="none" stroke="#151C1C" stroke-width="3"><rect class="q" x="500" y="590" width="100" height="44" rx="6" fill="#1d3a3a" fill-opacity=".25"/><rect class="q q2" x="616" y="590" width="100" height="44" rx="6" fill="#151C1C" fill-opacity=".2"/><rect class="q q3" x="732" y="590" width="100" height="44" rx="6" fill="#3a2a4a" fill-opacity=".25"/></g>
+<text x="860" y="618" font-size="16" fill="#697270" font-weight="600">▶ 1× · loop · local</text>
+</svg>

@@ -1,5 +1,6 @@
 ---
 layout: page
+theme: teal
 title: "Low-power multisensor LoRaWAN IoT system"
 description: "Explore new ways to observe the environment with a low-power multisensor LoRaWAN prototype for research and experimentation."
 permalink: /projects/lilygo-lora-1_6_1-lowpower/
@@ -12,6 +13,10 @@ project_mark: "IoT"
 project_visual: "https://raw.githubusercontent.com/ogrgijon/lilygo-lora-1_6_1-lowpower/main/docs/board.jpg"
 project_visual_alt: "Board used in the LoRaWAN IoT prototype"
 project_visual_caption: "The physical platform for the telemetry prototype."
+project_gallery:
+  - src: "/assets/images/projects/lora-iot.svg"
+    alt: "Animation: a sleeping sensor node wakes, measures and sends a LoRa packet to a gateway and the cloud"
+    caption: "The cycle: sleep, wake, measure, transmit, back to sleep."
 ---
 
 # Taking observation beyond the power socket

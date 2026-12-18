@@ -10,14 +10,17 @@
   <link rel="alternate" hreflang="{{ page.lang | default: site.lang | default: 'en' }}" href="{{ page.url | absolute_url }}">
   {% if page.lang == 'es' %}<link rel="alternate" hreflang="en" href="{{ page.translation_url | absolute_url }}">{% else %}<link rel="alternate" hreflang="es" href="{{ page.translation_url | absolute_url }}">{% endif %}
   {% endif %}
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/source-sans-3.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if page.reading_room %}<link rel="stylesheet" href="{{ '/assets/css/reading-room.css' | relative_url }}">{% endif %}
   {% if page.tradition_page %}<link rel="stylesheet" href="{{ '/assets/css/tradition.css' | relative_url }}">{% endif %}
   {% if page.github_project or page.url contains '/projects/' %}<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">{% endif %}
+  {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}">{% endif %}
   {% if page.layout == 'article' %}
   <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  {% if content contains 'language-mermaid' %}<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>{% endif %}
   <script defer src="{{ '/assets/js/article-enhancements.js' | relative_url }}"></script>
   {% endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">

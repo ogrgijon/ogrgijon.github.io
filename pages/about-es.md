@@ -82,7 +82,7 @@ Por eso, enriquecer la información no consiste solo en reunir datos: también r
 <blockquote class="about-statement">Lo local no es un margen: es parte del conocimiento compartido.</blockquote>
 
 <figure class="about-handwriting">
-  <img src="{{ '/logo_handwriting.png' | relative_url }}" alt="Logotipo de Merekai dibujado a mano" loading="lazy">
+  <img src="{{ '/logo_handwriting.webp' | relative_url }}" alt="Logotipo de Merekai dibujado a mano" loading="lazy">
 </figure>
 
 La tecnología puede ayudar a documentar, organizar y comunicar ese conocimiento, pero no sustituye a las personas que lo generan. Por eso, nuestro trabajo empieza escuchando y busca crear herramientas y experiencias que amplíen lo que ya existe.

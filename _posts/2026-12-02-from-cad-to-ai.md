@@ -4,7 +4,7 @@ subtitle: "How technology transforms tasks, expands professional capabilities, a
 date: 2026-12-02
 category: TECHNOLOGY
 description: "The parallel between the CAD revolution and artificial intelligence offers a way to explore how automation is transforming professions, productivity, and development capabilities."
-image: /assets/images/cad-to-ai-development.png
+image: /assets/images/cad-to-ai-development.webp
 image_alt: "Organic brain-inspired forms with terracotta, green, and sage bands unfolding from them"
 image_caption: "Human knowledge is the foundation; AI is transforming how work is applied and expressed."
 lang: en

@@ -4,7 +4,7 @@ subtitle: "Cómo la tecnología transforma las tareas, amplía las capacidades p
 date: 2026-12-02
 category: TECNOLOGÍA
 description: "El paralelismo entre la revolución del CAD y la inteligencia artificial permite explorar cómo la automatización transforma profesiones, productividad y capacidades de desarrollo."
-image: /assets/images/cad-to-ai-development.png
+image: /assets/images/cad-to-ai-development.webp
 image_alt: "Formas orgánicas inspiradas en un cerebro, de las que se despliegan bandas terracota, verdes y color salvia"
 image_caption: "El conocimiento humano es la base; la IA transforma cómo se despliega y se aplica el trabajo."
 lang: es

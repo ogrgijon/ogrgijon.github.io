@@ -5,6 +5,7 @@ kicker: BOOKS · IDEAS · INFLUENCES
 description: "A cabinet of curiosities for books that help us observe, design and understand the world."
 reading_room: true
 permalink: /reading/
+translation_url: /es/reading/
 ---
 
 <section class="reading-intro">

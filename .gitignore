@@ -1,9 +1,49 @@
+# Jekyll / build output
 _site/
 production/
-.vscode/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
 .bundle/
 vendor/
+
+# Claude Code (config local, permisos, memoria, skills) y material de referencia
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+references/
+
+# Editores / IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# SO
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Secretos y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+credentials*.json
+secrets*.*
+*.secret
+.netrc
+
+# Dependencias, caches y logs
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+*.tmp
+*.bak
+*.swp

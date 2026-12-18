@@ -5,7 +5,7 @@ subtitle: "De GNU y Linux a las licencias MIT y la inteligencia artificial: cóm
 date: 2026-11-25
 category: TECNOLOGÍA
 description: "Un recorrido por los orígenes del Open Source, las estrategias de IBM, Red Hat, Google y Microsoft, el alcance de la licencia MIT y el papel de la inteligencia artificial frente a los sistemas cerrados."
-image: /assets/images/open-source-mit-ai.png
+image: /assets/images/open-source-mit-ai.webp
 image_alt: "Una red de circuitos atraviesa una puerta abierta y conecta un documento con una red tecnológica"
 image_caption: "La apertura reduce barreras para que otros utilicen una tecnología y construyan sobre ella."
 translation_url: /journal/2026/11/25/open-source-mit-licenses-ai/

@@ -1,5 +1,6 @@
 ---
 layout: page
+theme: sage
 title: "Excel Comparador"
 description: "Haz visibles los cambios entre hojas de cálculo y convierte una revisión tediosa en un flujo repetible y adaptable."
 permalink: /projects/excel-comparador-es/
@@ -11,6 +12,9 @@ language: Python
 project_mark: "XLS"
 project_logo: "https://raw.githubusercontent.com/ogrgijon/excel-comparador/main/ICON.png"
 project_logo_alt: "Icono de Excel Comparador"
+project_visual: "/assets/images/projects/excel-comparador.svg"
+project_visual_alt: "Animación: dos versiones de una hoja de cálculo se analizan y se iluminan las celdas que difieren"
+project_visual_caption: "Entran dos versiones; se iluminan las celdas que han cambiado."
 ---
 
 # Cuando dos archivos parecen iguales, pero no lo son

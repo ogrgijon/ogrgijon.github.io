@@ -18,6 +18,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - scripts
+  - production
 defaults:
   - scope:
       path: ""

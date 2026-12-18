@@ -79,7 +79,7 @@ That is why generating valuable information means more than accumulating data. I
 <blockquote class="about-statement">The knowledge local communities hold is part of global intelligence.</blockquote>
 
 <figure class="about-handwriting">
-  <img src="{{ '/logo_handwriting.png' | relative_url }}" alt="Merekai handwritten logo" loading="lazy">
+  <img src="{{ '/logo_handwriting.webp' | relative_url }}" alt="Merekai handwritten logo" loading="lazy">
 </figure>
 
 We are not trying to stop globalisation, but to help ensure that diversity is not diluted by it. We want local voices to be heard, traditions to be present in new spaces of knowledge, and future AI to recognise not only what is universal, but also what makes each community unique.

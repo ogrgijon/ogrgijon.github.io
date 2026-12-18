@@ -5,11 +5,12 @@ kicker: DEL PENSAMIENTO A LA PRÁCTICA
 description: "Una selección de experimentos en curso, trabajo independiente y colaboraciones."
 lang: es
 translation_url: /projects/
+body_class: projects-page
 permalink: /es/projects/
 ---
 <div class="project-list">
-{% assign github_projects = site.pages | where: "github_project", true | where: "lang", "es" | sort: "title" %}
+{% assign all_projects = site.pages | where: "github_project", true | where: "lang", "es" | sort: "title" %}{% assign featured_projects = all_projects | where: "featured", true %}{% assign other_projects = all_projects | where_exp: "p", "p.featured != true" %}{% assign github_projects = featured_projects | concat: other_projects %}
 {% for project in github_projects %}
-  <article class="project-row"><div class="project-row__brand">{% if project.project_logo %}<img src="{{ project.project_logo }}" alt="" loading="lazy">{% else %}<img src="{{ '/assets/images/project-placeholder.svg' | relative_url }}" alt="" loading="lazy">{% endif %}</div><div><p class="eyebrow">{{ project.language | default: "PROYECTO GITHUB" }}</p><h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2><p>{{ project.description }}</p></div><a class="project-arrow" href="{{ project.url | relative_url }}" aria-label="Ver {{ project.title | escape }}">↗</a></article>
+  <article class="project-row theme-{{ project.theme | default: 'terracotta' }}{% if project.featured %} project-row--featured{% endif %}"><div class="project-row__brand">{% if project.project_logo %}<img src="{{ project.project_logo }}" alt="" loading="lazy">{% else %}<img src="{{ '/assets/images/project-placeholder.svg' | relative_url }}" alt="" loading="lazy">{% endif %}</div><div><p class="eyebrow">{% if project.featured %}<span class="project-row__badge">Destacado</span> {% endif %}{{ project.language | default: "PROYECTO GITHUB" }}</p><h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2><p>{{ project.description }}</p></div><a class="project-arrow" href="{{ project.url | relative_url }}" aria-label="Ver {{ project.title | escape }}">↗</a></article>
 {% endfor %}
 </div>

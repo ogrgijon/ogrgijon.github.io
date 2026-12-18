@@ -4,6 +4,7 @@ title: The Journal
 kicker: IDEAS, NOTES & PERSPECTIVES
 description: "Long-form thinking on technology, culture, creativity and the future."
 permalink: /journal/
+translation_url: /es/journal/
 ---
 {% assign stories = site.posts | where: "lang", "en" | sort: "date" | reverse %}
 {% assign archive_years = stories | group_by_exp: "post", "post.date | date: '%Y'" %}

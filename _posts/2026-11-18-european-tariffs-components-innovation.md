@@ -4,7 +4,7 @@ subtitle: "Europe wants to strengthen its industry and control imports. But maki
 date: 2026-11-18
 category: INNOVATION
 description: "New costs on small shipments from outside the EU may affect makers, students and entrepreneurs who need affordable components to prototype."
-image: /assets/images/aranceles-componentes-innovacion.png
+image: /assets/images/aranceles-componentes-innovacion.webp
 image_alt: "Editorial illustration of an electronic prototype connected to a maker, a factory and a European network"
 image_caption: "Innovation connects today's experimenters with the industry we want to build."
 lang: en

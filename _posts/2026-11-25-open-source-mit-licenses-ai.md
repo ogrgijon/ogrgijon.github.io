@@ -4,7 +4,7 @@ subtitle: "From GNU and Linux to MIT licenses and artificial intelligence: how o
 date: 2026-11-25
 category: TECHNOLOGY
 description: "A look at the origins of Open Source, the strategies of IBM, Red Hat, Google, and Microsoft, the scope of the MIT License, and AI's impact on closed systems."
-image: /assets/images/open-source-mit-ai.png
+image: /assets/images/open-source-mit-ai.webp
 image_alt: "A circuit network passes through an open doorway, connecting a document to a technology network"
 image_caption: "Openness lowers the barriers for others to use a technology and build on it."
 lang: en

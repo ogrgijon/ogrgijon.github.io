@@ -1,5 +1,6 @@
 ---
 layout: page
+theme: ochre
 title: "Perfiles BCN3D Sigma para OrcaSlicer"
 description: "Perfiles comunitarios de impresora e impresión para BCN3D Sigma, R17, R18 y R19 en OrcaSlicer."
 permalink: /projects/orcaslicer-sigma-bcn3d-es/
@@ -13,6 +14,10 @@ project_logo_alt: "Icono del proyecto OrcaSlicer Sigma BCN3D"
 project_visual: "https://raw.githubusercontent.com/ogrgijon/ORCASLICER_SIGMA_BCN3D/main/BCN3D_SIGMA_ORCA_PROFILE/V.2.05/BCN3D/BCN3D%20Sigma%20R18_cover.png"
 project_visual_alt: "Impresora BCN3D Sigma"
 project_visual_caption: "Imagen de una impresora BCN3D Sigma incluida en el README del proyecto."
+project_gallery:
+  - src: "/assets/images/projects/orcaslicer-sigma.svg"
+    alt: "Animación: una impresora de doble extrusor construye un objeto capa a capa mientras se desplaza el G-code"
+    caption: "Dos cabezales independientes, capa a capa, guiados por el G-code que generan los perfiles."
 ---
 
 # BCN3D, Sigma y OrcaSlicer

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="A low-power sensor node sending LoRa packets to a gateway and the cloud">
+<style>
+text{font-family:ui-monospace,Consolas,monospace}
+.ring{fill:none;stroke:#a34228;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 4s ease-out infinite}
+.r2{animation-delay:.5s}.r3{animation-delay:1s}
+@keyframes ring{0%{opacity:.9;transform:scale(.2)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+.pkt{fill:#a34228;offset-path:path("M360 340 C 520 220, 640 220, 800 340");offset-distance:0;animation:fly 4s linear infinite}
+@keyframes fly{0%,12%{offset-distance:0;opacity:0}20%{opacity:1}60%{offset-distance:100%;opacity:1}64%,100%{offset-distance:100%;opacity:0}}
+.up{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.led{animation:led 4s infinite}
+@keyframes led{0%,10%{fill:#f0a184}12%,100%{fill:#3f4b47}}
+.bat{transform-origin:left;animation:bat 4s infinite}
+@keyframes bat{0%,10%{transform:scaleX(.6)}12%,100%{transform:scaleX(.92)}}
+.zz{animation:zz 4s infinite}
+@keyframes zz{0%,12%{opacity:0}30%,90%{opacity:1}100%{opacity:0}}
+.sig{animation:bar 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.sg2{animation-delay:.3s}.sg3{animation-delay:.6s}
+@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pkt{display:none}.ring{opacity:.35}}
+</style>
+<defs><pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#151C1C" opacity=".13"/></pattern></defs>
+<rect width="1200" height="675" fill="#eeece5"/><rect width="1200" height="675" fill="url(#d)"/>
+<!-- node -->
+<g transform="translate(150 230)">
+<rect x="0" y="0" width="210" height="220" rx="14" fill="#151C1C"/>
+<rect x="18" y="18" width="110" height="64" rx="6" fill="#0e1414" stroke="#f0a184" stroke-opacity=".5"/>
+<rect x="30" y="30" width="86" height="8" rx="4" fill="#f0a184" opacity=".7"/><rect x="30" y="46" width="60" height="8" rx="4" fill="#f0a184" opacity=".4"/><rect x="30" y="62" width="72" height="8" rx="4" fill="#f0a184" opacity=".25"/>
+<g fill="#b7a15a"><rect x="18" y="110" width="12" height="12"/><rect x="38" y="110" width="12" height="12"/><rect x="58" y="110" width="12" height="12"/><rect x="78" y="110" width="12" height="12"/><rect x="98" y="110" width="12" height="12"/><rect x="118" y="110" width="12" height="12"/></g>
+<circle class="led" cx="170" cy="36" r="9" fill="#f0a184"/>
+<rect x="150" y="62" width="40" height="40" rx="4" fill="#2a3735"/><circle cx="170" cy="82" r="10" fill="#4f6360"/>
+<rect x="18" y="150" width="120" height="44" rx="6" fill="#2a3735"/><text x="30" y="177" font-size="14" fill="#f0a184">LoRaWAN · BME280</text>
+<line x1="192" y1="0" x2="192" y2="-70" stroke="#151C1C" stroke-width="6" stroke-linecap="round"/><circle cx="192" cy="-74" r="7" fill="#a34228"/>
+</g>
+<!-- battery -->
+<g transform="translate(150 500)"><rect width="150" height="44" rx="8" fill="#fff" stroke="#151C1C" stroke-opacity=".3" stroke-width="2"/><rect x="150" y="12" width="8" height="20" rx="3" fill="#151C1C" opacity=".4"/><rect class="bat" x="6" y="6" width="138" height="32" rx="5" fill="#a34228"/></g>
+<g class="zz" fill="#697270" font-size="22" font-weight="700"><text x="320" y="528">z</text><text x="340" y="510">z</text><text x="364" y="488" font-size="28">Z</text></g>
+<text x="150" y="580" font-size="15" fill="#697270">deep sleep · wake · measure · transmit</text>
+<!-- radio waves -->
+<g transform="translate(342 156)"><circle class="ring" cx="0" cy="0" r="150"/><circle class="ring r2" cx="0" cy="0" r="150"/><circle class="ring r3" cx="0" cy="0" r="150"/></g>
+<!-- link -->
+<path d="M360 340C520 220 640 220 800 340" fill="none" stroke="#151C1C" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle class="pkt" r="9"/>
+<!-- gateway -->
+<g transform="translate(800 300)"><rect x="0" y="40" width="130" height="60" rx="10" fill="#151C1C"/><circle cx="26" cy="70" r="6" fill="#f0a184"/><circle cx="48" cy="70" r="6" fill="#a34228"/><line x1="100" y1="40" x2="100" y2="-20" stroke="#151C1C" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="-24" r="7" fill="#a34228"/>
+<g fill="#151C1C"><rect class="sig" x="20" y="-10" width="10" height="24"/><rect class="sig sg2" x="38" y="-24" width="10" height="38"/><rect class="sig sg3" x="56" y="-38" width="10" height="52"/></g></g>
+<text x="805" y="440" font-size="16" fill="#697270">gateway</text>
+<!-- uplink to cloud -->
+<path class="up" d="M930 350C1000 350 1010 250 1040 210" fill="none" stroke="#a34228" stroke-width="3"/>
+<g transform="translate(1000 120)" fill="#151C1C"><circle cx="40" cy="60" r="34"/><circle cx="84" cy="52" r="42"/><circle cx="126" cy="64" r="30"/><rect x="40" y="60" width="86" height="34"/></g>
+<g transform="translate(1030 120)" fill="none" stroke="#f0a184" stroke-width="5" stroke-linecap="round"><path d="M10 82l24-22 20 14 30-34"/></g>
+<text x="1000" y="258" font-size="16" fill="#697270">telemetry</text>
+</svg>

@@ -4,7 +4,7 @@ subtitle: "Europa quiere reforzar su industria y controlar las importaciones. Pe
 date: 2026-11-18
 category: INNOVACIÓN
 description: "Los nuevos costes aplicados a los pequeños envíos extracomunitarios pueden afectar a makers, estudiantes y emprendedores que necesitan componentes asequibles para prototipar."
-image: /assets/images/aranceles-componentes-innovacion.png
+image: /assets/images/aranceles-componentes-innovacion.webp
 image_alt: "Ilustración editorial de un prototipo electrónico conectado con una persona maker, una fábrica y una red europea"
 image_caption: "La innovación conecta a quien experimenta hoy con la industria que queremos construir."
 lang: es

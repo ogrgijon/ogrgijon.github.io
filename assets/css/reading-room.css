@@ -4,11 +4,11 @@
   --reading-paper: #fbfaf7;
   --reading-panel: #eeece5;
   --reading-ink: #27312e;
-  --reading-muted: #626b66;
+  --reading-muted: #535d58;
   --reading-rule: #d9d9d1;
   --reading-accent: #a84d35;
-  --reading-serif: Georgia, "Times New Roman", serif;
-  --reading-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --reading-serif: var(--serif);
+  --reading-sans: var(--sans);
   --reading-body-size: clamp(1.12rem, 1.15vw, 1.24rem);
   --reading-body-leading: 1.72;
 }
@@ -17,24 +17,24 @@
 .reading-room .page-header h1 { max-width: 800px; }
 .reading-article.page-content { width: min(100% - 72px, 1280px); padding-top: clamp(3.5rem, 7vw, 6rem); }
 .reading-article .page-header { width: min(100%, 1000px); max-width: 1000px; margin: 0 auto clamp(2rem, 4vw, 3.25rem); padding-bottom: 2rem; border-bottom: 1px solid var(--reading-rule); }
-.reading-article .page-header h1 { max-width: 1000px; margin-bottom: 1rem; font-family: var(--reading-serif); font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: .99; letter-spacing: -.055em; }
+.reading-article .page-header h1 { max-width: 1000px; margin-bottom: 1rem; font-family: var(--reading-serif); font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: .99; letter-spacing:-.03em; }
 .reading-article .page-header .lede { max-width: 850px; margin-bottom: 0; color: var(--reading-muted); font-family: var(--reading-serif); font-size: clamp(1.2rem, 1.65vw, 1.45rem); line-height: 1.58; }
 
 .reading-intro { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 1rem 3rem; min-height: 370px; margin: 0 0 5rem; padding: clamp(2rem, 5vw, 4.5rem); overflow: hidden; background: var(--reading-panel); }
-.reading-intro__index { grid-column: 1 / -1; align-self: start; margin: 0; color: var(--reading-muted); font-size: .65rem; font-weight: 700; letter-spacing: .15em; }
+.reading-intro__index { grid-column: 1 / -1; align-self: start; margin: 0; color: var(--reading-muted); font-size:.75rem; font-weight: 700; letter-spacing: .15em; }
 .reading-intro__index span { padding: 0 .5rem; color: var(--reading-accent); }
-.reading-intro h2 { z-index: 1; margin: 0; font-family: var(--reading-serif); font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
-.reading-intro h2 em { color: var(--reading-accent); font-weight: 400; }
+.reading-intro h2 { z-index: 1; margin: 0; font-family: var(--reading-serif); font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 500; letter-spacing:-.03em; line-height: .98; }
+.reading-intro h2 em { color: var(--reading-accent); font-weight: 500; }
 .reading-intro > p:last-of-type { z-index: 1; max-width: 390px; margin: 0 0 .3rem; color: var(--reading-muted); font-size: .98rem; line-height: 1.75; }
-.reading-intro img { position: absolute; right: 1.5%; top: 4%; width: 43%; height: 89%; object-fit: contain; opacity: .75; }
+.reading-intro img { position: absolute; right: 1.5%; top: 4%; width: 43%; height: 89%; object-fit: contain; opacity: .35; }
 .reading-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--reading-rule); border-bottom: 1px solid var(--reading-rule); }
 .reading-card { min-height: 305px; border-right: 1px solid var(--reading-rule); }
 .reading-card:last-child { border-right: 0; }
 .reading-card__link { display: flex; height: 100%; min-height: 305px; flex-direction: column; align-items: flex-start; padding: 1.7rem; transition: background .2s ease; }
 .reading-card__link:hover, .reading-card__link:focus-visible { background: var(--reading-panel); color: var(--reading-ink); }
 .reading-card__number { color: var(--reading-accent); font-family: var(--reading-serif); font-size: 1.4rem; }
-.reading-card__theme { margin-top: 2rem; color: var(--reading-muted); font-size: .61rem; font-weight: 700; letter-spacing: .12em; }
-.reading-card h2 { margin: .7rem 0 .8rem; font-family: var(--reading-serif); font-size: clamp(1.55rem, 2.3vw, 2.15rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.12; }
+.reading-card__theme { margin-top: 2rem; color: var(--reading-muted); font-size:.75rem; font-weight: 700; letter-spacing: .12em; }
+.reading-card h2 { margin: .7rem 0 .8rem; font-family: var(--reading-serif); font-size: clamp(1.55rem, 2.3vw, 2.15rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
 .reading-card p { max-width: 340px; margin-bottom: 1.4rem; color: var(--reading-muted); font-size: .87rem; }
 .reading-card__cta { display: flex; width: 100%; justify-content: space-between; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--reading-rule); font-size: .76rem; font-weight: 650; }
 .reading-card__cta b { color: var(--reading-accent); font-size: 1rem; }
@@ -44,7 +44,7 @@
 .reading-note { width: min(100%, 1000px); margin: 0 auto; color: var(--reading-ink); }
 .reading-note__back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 2.2rem; color: var(--reading-muted); font-family: var(--reading-sans); font-size: .8rem; }
 .reading-note__back:hover { color: var(--reading-accent); }
-.reading-note > h2 { margin: 3.5rem 0 1.25rem; padding-top: 1.2rem; border-top: 1px solid var(--reading-rule); font-family: var(--reading-serif); font-size: clamp(1.65rem, 2.8vw, 2.1rem); font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
+.reading-note > h2 { margin: 3.5rem 0 1.25rem; padding-top: 1.2rem; border-top: 1px solid var(--reading-rule); font-family: var(--reading-serif); font-size: clamp(1.65rem, 2.8vw, 2.1rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.2; }
 .reading-note > h2:first-of-type { margin-top: 0; }
 .reading-note > h3 { margin: 2.5rem 0 .85rem; font-family: var(--reading-sans); font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
 .reading-note > p, .reading-note > ul, .reading-note > ol { max-width: var(--reading-measure); color: var(--reading-ink); font-family: var(--reading-serif); font-size: var(--reading-body-size); line-height: var(--reading-body-leading); }
@@ -75,7 +75,7 @@
 .reading-toc a { color: var(--reading-ink) !important; text-decoration: none !important; }
 .reading-callout { margin: 2.5rem 0; padding: 1.4rem clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--reading-rule); background: var(--reading-paper); }
 .reading-callout > :last-child { margin-bottom: 0; }
-.reading-callout__label { margin-bottom: .5rem; color: var(--reading-accent); font-family: var(--reading-sans); font-size: .67rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.reading-callout__label { margin-bottom: .5rem; color: var(--reading-accent); font-family: var(--reading-sans); font-size:.75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
 .reading-pullquote { margin: 3.5rem 0; padding: 1.6rem 0; border-top: 1px solid var(--reading-rule); border-bottom: 1px solid var(--reading-rule); color: var(--reading-ink); font-family: var(--reading-serif); font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.3; }
 .reading-pullquote cite { display: block; margin-top: 1rem; color: var(--reading-muted); font-family: var(--reading-sans); font-size: .76rem; font-style: normal; }
 .reading-figure { margin: 3rem 0; }
@@ -89,7 +89,7 @@
 .reading-image-placeholder::before { width: 55%; height: 70%; transform: rotate(-34deg); }
 .reading-image-placeholder::after { width: 40%; height: 90%; transform: rotate(34deg); }
 .reading-image-placeholder__label { z-index: 1; display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 50%; background: var(--reading-accent); color: white; font-family: var(--reading-sans); font-size: 1.35rem; }
-.reading-image-placeholder__note { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; color: var(--reading-muted); font-family: var(--reading-sans); font-size: .68rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.reading-image-placeholder__note { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; color: var(--reading-muted); font-family: var(--reading-sans); font-size:.75rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .reading-sources { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--reading-rule); }
 .reading-sources h2 { margin-top: 0; font-family: var(--reading-sans); font-size: 1rem; }
 .reading-sources li { overflow-wrap: anywhere; }

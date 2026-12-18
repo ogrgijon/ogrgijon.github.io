@@ -4,7 +4,7 @@ subtitle: "AI is shortening the imitation cycle. A lasting advantage will depend
 date: 2026-11-11
 category: ARTIFICIAL INTELLIGENCE
 description: "AI is accelerating the replication and substitution of products. Data governance and know-how can become a company's hardest-to-replicate competitive advantage."
-image: /assets/images/data-governance-know-how.png
+image: /assets/images/data-governance-know-how.webp
 image_alt: "An open book sending out data branches around a terracotta geometric core"
 image_caption: "Accumulated knowledge becomes valuable when it is organised and governed."
 translation_url: /es/journal/2026/11/11/gobierno-del-dato-know-how/
