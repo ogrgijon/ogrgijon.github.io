@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+<style>
+.sun{transform-origin:600px 300px;animation:breathe 7s ease-in-out infinite}
+.ring{fill:none;stroke:#a34228;transform-origin:600px 300px;animation:ring 7s ease-out infinite}
+.dash{fill:#a34228;transform-origin:600px 300px;animation:run 4s cubic-bezier(.6,0,1,1) infinite;opacity:0}
+.side{fill:none;stroke:#a34228;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 12;animation:join 3s linear infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes ring{from{transform:scale(.8);opacity:.8}to{transform:scale(2.4);opacity:0}}
+@keyframes run{0%{transform:scale(.03);opacity:0}25%{opacity:1}100%{transform:scale(1.45);opacity:1}}
+@keyframes join{to{stroke-dashoffset:-56}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.dash{opacity:1}.ring{opacity:0}}
+</style>
+<rect width="1200" height="600" fill="#f7f6f2"/>
+<circle class="ring" cx="600" cy="300" r="110"/><circle class="ring" cx="600" cy="300" r="110" style="animation-delay:-3.5s"/>
+<circle class="sun" cx="600" cy="300" r="105" fill="#a34228"/>
+<path d="M0 300C150 240 300 330 450 296S560 300 600 300H0Z" fill="#f7f6f2" stroke="#a34228" stroke-width="1"/>
+<path d="M1200 300C1050 220 900 330 760 290S640 300 600 300H1200Z" fill="#f7f6f2" stroke="#a34228" stroke-width="1"/>
+<rect y="300" width="1200" height="300" fill="#eeece5"/>
+<path d="M0 410C200 350 380 420 520 370L400 600H0Z" fill="none" stroke="#dcded8" stroke-width="1.5"/>
+<path d="M1200 390C1000 340 820 430 680 370L800 600H1200Z" fill="none" stroke="#dcded8" stroke-width="1.5"/>
+<path d="M588 300H612L900 600H300Z" fill="#f7f6f2" stroke="#151C1C" stroke-width="2"/>
+<path class="dash" d="M592 510H608L611 560H589Z"/><path class="dash" d="M592 510H608L611 560H589Z" style="animation-delay:-1s"/><path class="dash" d="M592 510H608L611 560H589Z" style="animation-delay:-2s"/><path class="dash" d="M592 510H608L611 560H589Z" style="animation-delay:-3s"/>
+<path class="side" d="M60 560C180 500 330 520 462 432"/><path class="side" d="M110 380C250 390 400 345 535 364" style="animation-delay:-1s"/>
+<path class="side" d="M1140 550C1010 500 870 525 738 432"/><path class="side" d="M1100 372C950 395 800 345 665 364" style="animation-delay:-2s"/>
+<g fill="#a34228"><circle cx="60" cy="560" r="9"/><circle cx="1140" cy="550" r="9"/></g>
+<g fill="#a34228"><circle cx="110" cy="380" r="7"/><circle cx="1100" cy="372" r="7"/></g>
+</svg>

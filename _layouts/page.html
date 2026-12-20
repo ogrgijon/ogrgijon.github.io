@@ -19,17 +19,13 @@ layout: default
     </div>
     {% endif %}
   </header>
+  {% elsif page.about_page %}
   {% elsif page.kicker or page.description or content_has_h1 == false %}
   <header class="page-header">
     {% if page.kicker %}<p class="eyebrow">{{ page.kicker }}</p>{% endif %}
-    {% unless content_has_h1 %}{% if page.about_page %}
-    <div class="about-page__brand">
-      <h1>{{ page.title | escape }}</h1>
-      {% if page.slogan %}<p class="about-page__slogan">{{ page.slogan | escape }}</p>{% endif %}
-    </div>
-    {% else %}
+    {% unless content_has_h1 %}
     <h1>{{ page.title | escape }}</h1>
-    {% endif %}{% endunless %}
+    {% endunless %}
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
   </header>
   {% endif %}
