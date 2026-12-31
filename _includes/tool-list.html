@@ -1,0 +1,11 @@
+{%- comment -%} Lista toda página con «tool: true» en el idioma actual, ordenada por «tool_order». {%- endcomment -%}
+{% assign tools = site.pages | where: "tool", true | where: "lang", page.lang | sort: "tool_order" %}
+<div class="tool-list">
+{% for tool in tools %}
+  <article class="tool-row">
+    <span class="tool-row__number" aria-hidden="true">{{ forloop.index }}</span>
+    <div><h2><a href="{{ tool.url | relative_url }}">{{ tool.title | escape }}</a></h2><p>{{ tool.description | escape }}</p></div>
+    <span class="tool-row__arrow" aria-hidden="true">↗</span>
+  </article>
+{% endfor %}
+</div>

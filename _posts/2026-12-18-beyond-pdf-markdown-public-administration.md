@@ -87,7 +87,7 @@ $$
 \text{copies} \times e
 $$
 
-where \(e\) is the energy per gigabyte transferred or stored. Estimates of \(e\) vary widely between studies, networks and years, so I do not fix it as a data point. Something else can be stated: **the volume falls by about 98.75 %**, and the energy tied to transmission and storage falls in the same proportion, whatever \(e\) is.
+where $$e$$ is the energy per gigabyte transferred or stored. Estimates of $$e$$ vary widely between studies, networks and years, so I do not fix it as a data point. Something else can be stated: **the volume falls by about 98.75 %**, and the energy tied to transmission and storage falls in the same proportion, whatever $$e$$ is.
 
 And here comes the caveat that should not be left out: in absolute terms, that transmission saving is small next to total data-centre consumption, which the [International Energy Agency](https://www.iea.org/reports/energy-and-ai) puts at around 1.5 % of global electricity in 2024 (about 415 TWh). If the story ended here, it would be an anecdote.
 
@@ -149,7 +149,7 @@ $$
 \text{tokens read} \times e_{\text{token}}
 $$
 
-where \(e_{\text{token}}\) depends on the model, the hardware and the data centre. There is no single figure, and I will not invent one. What is known is that each query has a measurable energy cost: Google estimated the median Gemini text prompt at 0.24 Wh, using May 2025 data ([Google Cloud](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference)). That figure does not specify prompt size, so it cannot give a cost per token, but it is a reminder that an answer is not free.
+where $$e_{\text{token}}$$ depends on the model, the hardware and the data centre. There is no single figure, and I will not invent one. What is known is that each query has a measurable energy cost: Google estimated the median Gemini text prompt at 0.24 Wh, using May 2025 data ([Google Cloud](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference)). That figure does not specify prompt size, so it cannot give a cost per token, but it is a reminder that an answer is not free.
 
 What can be said safely is direction and proportion: **if fewer tokens are read, less energy is consumed and less is paid**, and the reduction is of the order of the token reduction. With fewer tokens, more documents also fit in the context window and less chunking is needed.
 
@@ -162,7 +162,7 @@ $$
 N \times (T_{\text{PDF}} - T_{\text{MD}}) - C_{\text{conversion}}
 $$
 
-where \(N\) is the number of times an AI reads the document, \(T\) is the tokens per read in each format and \(C_{\text{conversion}}\) is the one-off cost of extracting and reviewing it. Documents born in Markdown have \(C_{\text{conversion}} = 0\).
+where $$N$$ is the number of times an AI reads the document, $$T$$ is the tokens per read in each format and $$C_{\text{conversion}}$$ is the one-off cost of extracting and reviewing it. Documents born in Markdown have $$C_{\text{conversion}} = 0$$.
 
 The practical consequence is that not everything needs converting. **It pays to convert first what is consulted most**: procedure guides, open calls, FAQs and everyday regulations. A document nobody reads saves nothing, whatever its format.
 

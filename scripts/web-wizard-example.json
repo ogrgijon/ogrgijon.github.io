@@ -1,0 +1,19 @@
+{
+  "type": "presentation", "subtype": "services", "sector": "psychology", "specialty": "adults", "practice": "yes",
+  "activity": "yes", "lead": ["offer", "people"], "prices": "from",
+  "name": "Consulta Blablabla", "tagline": "Terapia para adultos en el centro de Gijón",
+  "domain_status": "wanted", "domain": "consultablablabla.es", "domain_alt": "consultablablabla.com",
+  "audience": "Adultos que buscan terapia por primera vez", "reach": "local", "action": ["book"], "booking_how": ["direct"],
+  "pages_mode": "choose", "pages": ["home", "services", "about", "contact"], "content_mode": "define",
+  "content": {
+    "home": { "sections": ["hero", "cta"], "notes": "Que pedir ayuda es normal y que la primera llamada no compromete a nada." },
+    "about": { "sections": ["story", "values"], "notes": "" },
+    "contact": { "sections": ["form", "details", "map"], "notes": "" }
+  },
+  "nav_mode": "define", "nav_style": "classic", "nav_extras": ["button", "phone"], "nav_button": "Pedir cita", "nav_sticky": "yes",
+  "footer_mode": "inspire",
+  "features": ["form", "map"], "data_kind": ["basic"], "form_purpose": "general", "map_places": "one", "map_kind": "link", "analytics": "no",
+  "style": "warm", "avoid": "Fotos de archivo de gente triste",
+  "ready": ["logo", "photos"], "how": "delegate", "help": ["design", "build"], "updates": "rarely",
+  "dream": "Que quien entre respire hondo antes de leer nada."
+}

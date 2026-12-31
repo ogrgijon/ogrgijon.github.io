@@ -7,6 +7,7 @@
       <a href="{{ home_url | relative_url }}"{% if page.url == home_url or page.url == '/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Inicio{% else %}Home{% endif %}</a>
       <a href="{{ locale_root | append: '/journal/' | relative_url }}"{% if page.url contains '/journal/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Anuario{% else %}Journal{% endif %}</a>
       <a href="{{ locale_root | append: '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Proyectos{% else %}Projects{% endif %}</a>
+      <a href="{{ locale_root | append: '/tools/' | relative_url }}"{% if page.url contains '/tools/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Herramientas{% else %}Tools{% endif %}</a>
       <a href="{{ locale_root | append: '/reading/' | relative_url }}"{% if page.url contains '/reading/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Sala de lectura{% else %}Reading Room{% endif %}</a>
       <a href="{{ locale_root | append: '/tradition/' | relative_url }}"{% if page.url contains '/tradition/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Tradición{% else %}Tradition{% endif %}</a>
       <a href="{{ locale_root | append: '/about/' | relative_url }}"{% if page.url contains '/about/' %} aria-current="page"{% endif %}>{% if page.lang == 'es' %}Acerca de{% else %}About{% endif %}</a>

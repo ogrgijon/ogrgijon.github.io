@@ -57,58 +57,58 @@ menu_order: 2
     <div class="og-section-head"><div class="og-index"><span>03</span> TECNOLOGÍAS</div><div><h2>Un ecosistema de herramientas.<br><em>Una solución para cada reto.</em></h2><p>Desde el código y los datos hasta los sistemas conectados, las plataformas de gestión y el diseño visual. Tecnologías recogidas en mi trayectoria profesional.</p></div></div>
     <div class="og-tech-groups">
       <section class="og-tech-group"><div class="og-tech-heading"><h3>01. Backend y lenguajes</h3><p>Lógica y desarrollo</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/php.svg');--og-icon-color:#777BB4" aria-hidden="true"></span><span>PHP</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/python.svg');--og-icon-color:#3776AB" aria-hidden="true"></span><span>Python</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/typescript.svg');--og-icon-color:#3178C6" aria-hidden="true"></span><span>TypeScript</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/javascript.svg');--og-icon-color:#F7DF1E" aria-hidden="true"></span><span>JavaScript</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/cplusplus.svg');--og-icon-color:#00599C" aria-hidden="true"></span><span>C++</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/php.svg');--og-icon-color:#777BB4" aria-hidden="true"></span><span>PHP</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/python.svg');--og-icon-color:#3776AB" aria-hidden="true"></span><span>Python</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/typescript.svg');--og-icon-color:#3178C6" aria-hidden="true"></span><span>TypeScript</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/javascript.svg');--og-icon-color:#F7DF1E" aria-hidden="true"></span><span>JavaScript</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/cplusplus.svg');--og-icon-color:#00599C" aria-hidden="true"></span><span>C++</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>02. Frontend y web</h3><p>Interfaces y experiencia</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/html5.svg');--og-icon-color:#E34F26" aria-hidden="true"></span><span>HTML5</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/css3.svg');--og-icon-color:#1572B6" aria-hidden="true"></span><span>CSS</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/bootstrap.svg');--og-icon-color:#7952B3" aria-hidden="true"></span><span>Bootstrap</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/angular.svg');--og-icon-color:#DD0031" aria-hidden="true"></span><span>Angular</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/html5.svg');--og-icon-color:#E34F26" aria-hidden="true"></span><span>HTML5</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/css3.svg');--og-icon-color:#1572B6" aria-hidden="true"></span><span>CSS</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/bootstrap.svg');--og-icon-color:#7952B3" aria-hidden="true"></span><span>Bootstrap</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/angular.svg');--og-icon-color:#DD0031" aria-hidden="true"></span><span>Angular</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>03. Bases de datos</h3><p>Modelado y consulta</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mysql.svg');--og-icon-color:#4479A1" aria-hidden="true"></span><span>MySQL</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postgresql.svg');--og-icon-color:#4169E1" aria-hidden="true"></span><span>PostgreSQL</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/sqlite.svg');--og-icon-color:#003B57" aria-hidden="true"></span><span>SQLite</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg');--og-icon-color:#F80000" aria-hidden="true"></span><span>Oracle</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mariadb.svg');--og-icon-color:#003545" aria-hidden="true"></span><span>MariaDB</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/mysql.svg');--og-icon-color:#4479A1" aria-hidden="true"></span><span>MySQL</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/postgresql.svg');--og-icon-color:#4169E1" aria-hidden="true"></span><span>PostgreSQL</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/sqlite.svg');--og-icon-color:#003B57" aria-hidden="true"></span><span>SQLite</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/oracle.svg');--og-icon-color:#F80000" aria-hidden="true"></span><span>Oracle</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/mariadb.svg');--og-icon-color:#003545" aria-hidden="true"></span><span>MariaDB</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>04. Sistemas y entornos</h3><p>Administración y despliegue</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linux.svg');--og-icon-color:#FCC624" aria-hidden="true"></span><span>Linux</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/debian.svg');--og-icon-color:#A81D33" aria-hidden="true"></span><span>Debian</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ubuntu.svg');--og-icon-color:#E95420" aria-hidden="true"></span><span>Ubuntu</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/docker.svg');--og-icon-color:#2496ED" aria-hidden="true"></span><span>Docker</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/windows.svg');--og-icon-color:#0078D4" aria-hidden="true"></span><span>Windows</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/linux.svg');--og-icon-color:#FCC624" aria-hidden="true"></span><span>Linux</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/debian.svg');--og-icon-color:#A81D33" aria-hidden="true"></span><span>Debian</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/ubuntu.svg');--og-icon-color:#E95420" aria-hidden="true"></span><span>Ubuntu</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/docker.svg');--og-icon-color:#2496ED" aria-hidden="true"></span><span>Docker</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/windows.svg');--og-icon-color:#0078D4" aria-hidden="true"></span><span>Windows</span></div>
       </div><p class="og-tech-note">Experiencia con entornos virtualizados y sistemas Linux.</p></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>05. IoT y sistemas embebidos</h3><p>Dispositivos y telecontrol</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/espressif.svg');--og-icon-color:#E7352C" aria-hidden="true"></span><span>ESP32</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/arm.svg');--og-icon-color:#0091BD" aria-hidden="true"></span><span>ARM</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/espressif.svg');--og-icon-color:#E7352C" aria-hidden="true"></span><span>ESP32</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/arm.svg');--og-icon-color:#0091BD" aria-hidden="true"></span><span>ARM</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 2v5m6-5v5M9 17v5m6-5v5M2 9h5m-5 6h5m10-6h5m-5 6h5"/><circle cx="12" cy="12" r="2"/></svg><span>Atmel</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/><path d="m7 7 3.2 3.2M17 7l-3.2 3.2M7 17l3.2-3.2m6.6 0L17 17"/></svg><span>Prototipos</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>06. Electrónica y PCB</h3><p>Diseño de circuitos</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/kicad.svg');--og-icon-color:#314CB0" aria-hidden="true"></span><span>KiCad EDA</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/kicad.svg');--og-icon-color:#314CB0" aria-hidden="true"></span><span>KiCad EDA</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h4v4H8zm4 4h4v4h-4zm0-4h4m-4 8H8m8-4h2"/></svg><span>EAGLE</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="17" cy="6" r="1.5"/><path d="M7 6h5a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1M5 8v8a2 2 0 0 0 2 2h10"/></svg><span>Routing</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>07. CMS, ERP y CRM</h3><p>Plataformas de gestión</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/wordpress.svg');--og-icon-color:#21759B" aria-hidden="true"></span><span>WordPress</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/odoo.svg');--og-icon-color:#714B67" aria-hidden="true"></span><span>Odoo</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/wordpress.svg');--og-icon-color:#21759B" aria-hidden="true"></span><span>WordPress</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/odoo.svg');--og-icon-color:#714B67" aria-hidden="true"></span><span>Odoo</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h3a3 3 0 0 1 3 3v4M7 10v4a3 3 0 0 0 3 3h4"/></svg><span>ERP</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0m.5-4a4 4 0 0 1 5.5 4"/></svg><span>CRM</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>08. Diseño gráfico y visual</h3><p>Comunicación y sistemas visuales</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/gimp.svg');--og-icon-color:#5C5543" aria-hidden="true"></span><span>GIMP</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/inkscape.svg');--og-icon-color:#000000" aria-hidden="true"></span><span>Inkscape</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/adobeillustrator.svg');--og-icon-color:#FF9A00" aria-hidden="true"></span><span>Illustrator</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/adobephotoshop.svg');--og-icon-color:#31A8FF" aria-hidden="true"></span><span>Photoshop</span></div>
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/adobeindesign.svg');--og-icon-color:#FF3366" aria-hidden="true"></span><span>InDesign</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/gimp.svg');--og-icon-color:#5C5543" aria-hidden="true"></span><span>GIMP</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/inkscape.svg');--og-icon-color:#000000" aria-hidden="true"></span><span>Inkscape</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/adobeillustrator.svg');--og-icon-color:#FF9A00" aria-hidden="true"></span><span>Illustrator</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/adobephotoshop.svg');--og-icon-color:#31A8FF" aria-hidden="true"></span><span>Photoshop</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/adobeindesign.svg');--og-icon-color:#FF3366" aria-hidden="true"></span><span>InDesign</span></div>
       </div></section>
       <section class="og-tech-group"><div class="og-tech-heading"><h3>09. Diseño 3D y fabricación</h3><p>Diseño técnico y prototipado</p></div><div class="og-tech-grid">
-        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/autodesk.svg');--og-icon-color:#0696D7" aria-hidden="true"></span><span>Autodesk</span></div>
+        <div class="og-tech"><span class="og-tech-logo" style="--og-icon-url:url('/assets/images/tech/autodesk.svg');--og-icon-color:#0696D7" aria-hidden="true"></span><span>Autodesk</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12v8.5"/></svg><span>Inventor</span></div>
         <div class="og-tech"><svg class="og-tech-generic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="m8 5.2 8 4.6v4.4l-8 4.6"/></svg><span>SolidWorks</span></div>
       </div><p class="og-tech-note">Conocimientos complementarios de fabricación aditiva, electrónica y sistemas mecánicos.</p></section>

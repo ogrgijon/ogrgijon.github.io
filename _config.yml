@@ -19,6 +19,7 @@ exclude:
   - vendor
   - scripts
   - production
+  - tools/web-wizard/README.md
 defaults:
   - scope:
       path: ""

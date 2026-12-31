@@ -87,7 +87,7 @@ $$
 \text{copias} \times e
 $$
 
-donde \(e\) es la energía por gigabyte transferido o almacenado. Las estimaciones de \(e\) varían mucho entre estudios, redes y años, así que no la fijo como dato. Sí puede afirmarse otra cosa: **el volumen se reduce aproximadamente un 98,75 %**, y la energía asociada a transmisión y almacenamiento baja en la misma proporción, sea cual sea \(e\).
+donde $$e$$ es la energía por gigabyte transferido o almacenado. Las estimaciones de $$e$$ varían mucho entre estudios, redes y años, así que no la fijo como dato. Sí puede afirmarse otra cosa: **el volumen se reduce aproximadamente un 98,75 %**, y la energía asociada a transmisión y almacenamiento baja en la misma proporción, sea cual sea $$e$$.
 
 Y aquí viene la advertencia que no conviene omitir: en términos absolutos, ese ahorro de transmisión es pequeño frente al consumo total de los centros de datos, que la [Agencia Internacional de la Energía](https://www.iea.org/reports/energy-and-ai) cifra en torno al 1,5 % de la electricidad mundial en 2024 (unos 415 TWh). Si la historia terminara aquí, sería una anécdota.
 
@@ -149,7 +149,7 @@ $$
 \text{tokens leídos} \times e_{\text{token}}
 $$
 
-donde \(e_{\text{token}}\) depende del modelo, de los equipos y del centro de datos. No existe una cifra única, y no voy a inventarla.
+donde $$e_{\text{token}}$$ depende del modelo, de los equipos y del centro de datos. No existe una cifra única, y no voy a inventarla.
 
 Lo que sí se sabe es que cada consulta tiene un coste energético medible: Google estimó en 0,24 Wh la mediana de una consulta de texto a Gemini, con datos de mayo de 2025 ([Google Cloud](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference)). Esa cifra no distingue el tamaño de la consulta, así que no permite calcular un coste por *token*, pero sí recuerda que una respuesta no es gratis.
 
@@ -164,7 +164,7 @@ $$
 N \times (T_{\text{PDF}} - T_{\text{MD}}) - C_{\text{conversión}}
 $$
 
-donde \(N\) es el número de veces que una IA lee el documento, \(T\) son los *tokens* por lectura en cada formato y \(C_{\text{conversión}}\) es el coste, una sola vez, de extraerlo y revisarlo. Los documentos que nacen en Markdown tienen \(C_{\text{conversión}} = 0\).
+donde $$N$$ es el número de veces que una IA lee el documento, $$T$$ son los *tokens* por lectura en cada formato y $$C_{\text{conversión}}$$ es el coste, una sola vez, de extraerlo y revisarlo. Los documentos que nacen en Markdown tienen $$C_{\text{conversión}} = 0$$.
 
 La consecuencia práctica es que no hay que convertirlo todo. **Compensa convertir primero lo que más se consulta**: guías de trámites, convocatorias vigentes, preguntas frecuentes y normativa de uso diario. Un documento que nadie lee no ahorra nada, sea cual sea su formato.
 

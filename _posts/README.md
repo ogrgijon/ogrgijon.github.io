@@ -142,7 +142,7 @@ El sitio carga MathJax para representar fórmulas en formato LaTeX.
 ### Fórmula en línea
 
 ```markdown
-La productividad aumenta \(26,08\,\%\) en el supuesto analizado.
+La productividad aumenta $$26,08\,\%$$ en el supuesto analizado.
 ```
 
 ### Fórmula destacada

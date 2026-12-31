@@ -18,9 +18,12 @@
   {% if page.github_project or page.url contains '/projects/' %}<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">{% endif %}
   {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css | relative_url }}">{% endif %}
   {% if page.layout == 'article' %}
-  <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  {% if content contains 'language-mermaid' %}<script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>{% endif %}
+  {% comment %} MathJax 3.2.2, servido desde aquí y solo si hay fórmulas. Sin menú: cargaría módulos que no se incluyen. {% endcomment %}
+  {% if content contains '\[' or content contains '\(' %}
+  <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']]}, svg: {fontCache: 'global'}, options: {enableMenu: false}};</script>
+  <script defer src="{{ '/assets/js/mathjax/tex-svg-full.js' | relative_url }}"></script>
+  {% endif %}
+  {% if content contains 'language-mermaid' %}<script defer src="{{ '/assets/js/mermaid/mermaid.min.js' | relative_url }}"></script>{% endif %}
   <script defer src="{{ '/assets/js/article-enhancements.js' | relative_url }}"></script>
   {% endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">

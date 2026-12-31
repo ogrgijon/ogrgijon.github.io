@@ -64,7 +64,7 @@ for p, fm in sorted(pages.items()):
     t = fm.get("translation_url")
     if fm.get("sitemap") == "false":
         continue  # utility pages such as 404.html are bilingual by design
-    is_content = rel.startswith(("_posts/", "projects/", "reading/", "tradition/", "pages/")) or "kicker" in fm
+    is_content = rel.startswith(("_posts/", "projects/", "tools/", "reading/", "tradition/", "pages/")) or "kicker" in fm
     if not t:
         if fm.get("sitemap") == "false":
             continue  # utility pages such as 404.html are bilingual by design

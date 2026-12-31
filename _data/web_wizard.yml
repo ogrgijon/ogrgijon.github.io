@@ -1,0 +1,896 @@
+# Contenido del asistente «La web de tus sueños» (/es/tools/web-wizard/ y /tools/web-wizard/).
+# Diseño y reglas: tools/web-wizard/README.md. El motor está en assets/js/web-wizard.js.
+#
+# steps:   pantallas, en orden. «section» es el título que llevan sus respuestas en el .mwd.
+#          «stop» es su nombre corto en la barra de progreso.
+# icons:   preguntas cuyas opciones llevan icono: símbolo «pregunta-opción» de assets/images/wizard/icons.svg.
+# thumbs:  de ellas, las que enseñan una miniatura de la página en lugar de un icono.
+# fields:  preguntas, en orden. «when» exige que se cumplan todas sus condiciones (null = sin responder).
+#          «unless» la oculta si se cumple alguna de las suyas. «groups» reparte las opciones en áreas que se abren al tocarlas.
+#          En «option_sets», «default» vale para lo que no tenga lista propia.
+#          «top» indica que va en el primer nivel del .mwd; las demás van en «details».
+#          «rank» es como «multi», pero guarda las respuestas en el orden en que se marcan: la primera es la principal.
+# options: «doc» es el texto para el documento, si no sirve el de la pregunta (false = no se escribe).
+#          «adds» suma pages, features, care, legal o missing al resultado. «features» es solo para lo que
+#          la respuesta ya dice; lo que es una suposición va en «ideas»: se enseña sin marcar y no puntúa.
+
+ui:
+  es:
+    intro: "Doce pasos cortos. Contesta lo que sepas y salta lo demás."
+    levels_title: "¿Qué camino necesita tu web?"
+    intro_score: "Tus respuestas lo van trazando. Subir de nivel no es mejor: es más trabajo."
+    route: "Tu recorrido"
+    route_done: "con respuestas"
+    route_skipped: "sin respuestas"
+    route_ahead: "por recorrer"
+    route_end: "Repaso"
+    sketch_title: "Tu web va tomando forma"
+    sketch_note: "Es un esquema de tus respuestas, no el diseño final."
+    sketch_address: "tu-web.es"
+    demo_name: "Obrador Nube"
+    demo_tagline: "Pan lento, hecho cada mañana"
+    score_title: "Tu proyecto"
+    score_level: "Nivel {n} de {total}"
+    score_start: "Empiezas en cero. Solo cuenta lo que tú confirmes."
+    score_note: "Más puntos no es mejor: es más trabajo. Son relativos, no euros ni días."
+    score_why: "¿De dónde salen?"
+    score_empty: "Todavía no hay puntos."
+    score_removed: "Ya no cuenta: {reason}"
+    score_up: "Subes a {level}."
+    score_down: "Bajas a {level}."
+    score_section: "Nivel de complejidad"
+    score_points: "{n} ({band})"
+    score_heavy: "Lo que más pesa"
+    start: "Empezar"
+    step: "Paso {n} de {total}"
+    back: "Atrás"
+    next: "Siguiente"
+    skip: "Saltar"
+    to_review: "Revisar mis respuestas"
+    back_to_review: "Volver al repaso"
+    clear: "Quitar respuesta"
+    done: "Listo"
+    area_back: "Todas las áreas"
+    area_count: "{n} opciones"
+    implied: "Por tus respuestas"
+    idea: "Idea"
+    multi: "Puedes marcar varias."
+    rank: "Marca por orden de importancia: primero, lo principal. Puedes quedarte con una sola."
+    rank_status: "Tu orden: {list}"
+    noscript: "Este asistente necesita JavaScript para preparar tu documento. Aun así, estas preguntas te sirven como guía:"
+    privacy: "Tus respuestas no salen de este navegador: no se envían ni se guardan. Si cierras la página sin descargar el documento, se pierden."
+    review_title: "Repasa tus respuestas"
+    review_hint: "Puedes corregir cualquiera antes de crear el documento."
+    unanswered: "Sin responder"
+    new_question: "Nueva pregunta"
+    change: "Cambiar"
+    add: "Añadir"
+    create: "Crear mi documento"
+    result_title: "¡Listo! Te quedan dos cosas"
+    send_title: "Envía este archivo"
+    send_text: "A quien vaya a hacer tu web."
+    send_path: ["Descárgalo", "Envíalo por correo o mensaje", "Con él harán tu web"]
+    send_done: "Descarga iniciada. Búscalo en tus descargas y adjúntalo a un correo o mensaje."
+    keep_title: "Guárdate este otro"
+    keep_text: "Son las cosas que dependen de ti."
+    keep_path: ["Descárgalo", "Tenlo a mano", "Ve preparando lo que pone"]
+    keep_done: "Descarga iniciada. Ábrelo cuando quieras ver qué falta de tu parte."
+    see_document: "Ver lo que vas a enviar"
+    see_tasks: "Ver las cosas que dependen de ti"
+    more: "Más opciones"
+    untitled: "Mi web"
+    filename: "mi-web"
+    download: "Descargar {file}"
+    downloaded: "Descarga iniciada. Se abre con cualquier editor de texto."
+    copy: "Copiar"
+    copied: "Copiado. Ya puedes pegarlo donde quieras."
+    copy_failed: "No se ha podido copiar. Prueba a descargarlo."
+    print: "Imprimir o guardar en PDF"
+    edit: "Cambiar respuestas"
+    restart: "Empezar de nuevo"
+    restart_confirm: "Se borrarán tus respuestas. ¿Empezamos de nuevo?"
+    required_type: "Elige un tipo de web para continuar."
+    required_sector: "Elige un sector para continuar."
+    required_other: "Cuéntanos cuál es, aunque sea en dos palabras."
+    invalid_domain: "Escríbelo así: ejemplo.es"
+    helper: "No lo tengo claro"
+    helper_result: "Nos encaja «{type}». Lo hemos marcado; cámbialo si no te convence."
+    content_empty: "Elige antes alguna página."
+    content_sections: "¿Qué debería incluir?"
+    content_notes: "¿Qué quieres contar aquí?"
+    content_label: "Contenido"
+    inspire_title: "A tu inspiración"
+    inspire_text: "Hay libertad para proponer en estos apartados, respetando el resto del documento:"
+    missing_title: "Pendiente"
+    missing_none: "Todo está decidido y el material, preparado."
+    missing_content: "Decidir el contenido de la página «{page}»"
+    suggested_title: "Sugerencias de Merekai"
+    suggested_text: "Orientaciones generadas a partir de las respuestas. Son opcionales."
+    approach: "Tecnología recomendada"
+    examples: "Para investigar"
+    suggested_features: "Funciones que se desprenden de las respuestas"
+    suggested_pages: "Páginas que podrían encajar"
+    care: "Conviene cuidar"
+    legal: "Aspectos legales que revisar"
+    legal_note: "Orientación general para España; no sustituye al asesoramiento jurídico."
+    tasks_title: "Las cosas que dependen de ti"
+    tasks_intro: "Esto es lo que falta de tu parte para poder construir la web."
+    files_title: "Tus archivos"
+    todo_about: "Lo que queda pendiente de tu parte, según tus respuestas."
+    mwd_about: "Merekai Web Designer: un documento de texto con todo lo que has contestado, para quien construya tu web."
+    mwd_locked: "Podrás descargarlo cuando llegues al repaso."
+  en:
+    intro: "Twelve short steps. Answer what you know and skip the rest."
+    levels_title: "What kind of road does your website need?"
+    intro_score: "Your answers lay it out. A higher level is not better: it is more work."
+    route: "Your route"
+    route_done: "answered"
+    route_skipped: "left blank"
+    route_ahead: "still ahead"
+    route_end: "Review"
+    sketch_title: "Your website is taking shape"
+    sketch_note: "This is an outline of your answers, not the final design."
+    sketch_address: "your-website.com"
+    demo_name: "Nube Bakery"
+    demo_tagline: "Slow bread, baked every morning"
+    score_title: "Your project"
+    score_level: "Level {n} of {total}"
+    score_start: "You start at zero. Only what you confirm counts."
+    score_note: "More points is not better: it is more work. They are relative, not euros or days."
+    score_why: "Where do they come from?"
+    score_empty: "No points yet."
+    score_removed: "No longer counts: {reason}"
+    score_up: "You move up to {level}."
+    score_down: "You move down to {level}."
+    score_section: "Complexity level"
+    score_points: "{n} ({band})"
+    score_heavy: "What weighs the most"
+    start: "Start"
+    step: "Step {n} of {total}"
+    back: "Back"
+    next: "Next"
+    skip: "Skip"
+    to_review: "Review my answers"
+    back_to_review: "Back to review"
+    clear: "Clear answer"
+    done: "Done"
+    area_back: "All areas"
+    area_count: "{n} options"
+    implied: "From your answers"
+    idea: "Idea"
+    multi: "You can choose several."
+    rank: "Tick them in order of importance, starting with the main one. Just one is fine too."
+    rank_status: "Your order: {list}"
+    noscript: "This wizard needs JavaScript to prepare your document. These questions still work as a guide:"
+    privacy: "Your answers never leave this browser: they are not sent or stored. If you close the page without downloading the document, they are lost."
+    review_title: "Review your answers"
+    review_hint: "You can correct any of them before creating the document."
+    unanswered: "Not answered"
+    new_question: "New question"
+    change: "Change"
+    add: "Add"
+    create: "Create my document"
+    result_title: "Done! Two things left"
+    send_title: "Send this file"
+    send_text: "To whoever will build your website."
+    send_path: ["Download it", "Send it by email or message", "They build your website from it"]
+    send_done: "Download started. Find it in your downloads and attach it to an email or message."
+    keep_title: "Keep this one"
+    keep_text: "These are the things that depend on you."
+    keep_path: ["Download it", "Keep it handy", "Start getting things ready"]
+    keep_done: "Download started. Open it whenever you want to see what is needed from you."
+    see_document: "See what you will send"
+    see_tasks: "See the things that depend on you"
+    more: "More options"
+    untitled: "My website"
+    filename: "my-website"
+    download: "Download {file}"
+    downloaded: "Download started. It opens in any text editor."
+    copy: "Copy"
+    copied: "Copied. You can paste it anywhere."
+    copy_failed: "It could not be copied. Try downloading it."
+    print: "Print or save as PDF"
+    edit: "Change answers"
+    restart: "Start again"
+    restart_confirm: "Your answers will be deleted. Start again?"
+    required_type: "Choose a kind of website to continue."
+    required_sector: "Choose a field to continue."
+    required_other: "Tell us what it is, even in a couple of words."
+    invalid_domain: "Write it like this: example.com"
+    helper: "I'm not sure"
+    helper_result: "“{type}” looks like a match. We have selected it; change it if it does not feel right."
+    content_empty: "Choose a page first."
+    content_sections: "What should it include?"
+    content_notes: "What do you want to say here?"
+    content_label: "Content"
+    inspire_title: "Up to your inspiration"
+    inspire_text: "There is freedom to propose in these areas, respecting the rest of the document:"
+    missing_title: "To do"
+    missing_none: "Everything is decided and the material is ready."
+    missing_content: "Decide what goes on the “{page}” page"
+    suggested_title: "Suggestions from Merekai"
+    suggested_text: "Guidance generated from the answers. All of it is optional."
+    approach: "Recommended technology"
+    examples: "Worth looking into"
+    suggested_features: "Features that follow from the answers"
+    suggested_pages: "Pages that might fit"
+    care: "Worth taking care of"
+    legal: "Legal points to review"
+    legal_note: "General guidance for Spain; it does not replace legal advice."
+    tasks_title: "The things that depend on you"
+    tasks_intro: "This is what is still needed from you before the website can be built."
+    files_title: "Your files"
+    todo_about: "What is still pending on your side, based on your answers."
+    mwd_about: "Merekai Web Designer: a text document with everything you have answered, for whoever builds your website."
+    mwd_locked: "You can download it once you reach the review."
+
+# Ayuda «No lo tengo claro» del primer paso.
+helper:
+  charge: { es: "¿Vas a cobrar algo dentro de la web?", en: "Will you take payments on the website?", answers: [{ es: "Sí", en: "Yes", type: shop }, { es: "No", en: "No", next: often }] }
+  often: { es: "¿Vas a publicar a menudo?", en: "Will you publish often?", answers: [{ es: "Sí", en: "Yes", type: blog }, { es: "No", en: "No", next: about }] }
+  about: { es: "¿De qué trata sobre todo?", en: "What is it mostly about?", answers: [{ es: "De mí o de mi trabajo", en: "Me or my work", type: portfolio }, { es: "De un negocio, grupo o proyecto", en: "A business, group or project", type: presentation }, { es: "De otra cosa", en: "Something else", type: other }] }
+
+# Capítulos: agrupan los pasos en el progreso y en la cabecera de cada pantalla.
+# «art» son los dibujos de icons.svg que acompañan al título de cada paso; «mark», el del repaso si no sirve el primero.
+chapters:
+  idea: { es: "Tu idea", en: "Your idea" }
+  plan: { es: "El plano", en: "The blueprint" }
+  character: { es: "El carácter", en: "The character" }
+  build: { es: "La obra", en: "The build" }
+
+steps:
+  - { id: type, art: [type-portfolio, type-shop, type-blog], chapter: idea, section: idea, stop: { es: "Tipo", en: "Kind" }, es: { title: "¿Qué tipo de web quieres?", hint: "Elige la que más se parezca; luego podrás matizar." }, en: { title: "What kind of website do you want?", hint: "Pick the closest match; you can refine it next." } }
+  - { id: sector, art: [sector-music, sector-food, sector-health], chapter: idea, section: idea, stop: { es: "Sector", en: "Field" }, es: { title: "¿En qué sector te mueves?", hint: "Nos ayuda a sugerirte páginas y a avisarte de lo que conviene revisar." }, en: { title: "What field are you in?", hint: "It helps us suggest pages and flag what is worth checking." } }
+  - { id: details, art: [lead-offer, lead-people, lead-results], chapter: idea, section: idea, stop: { es: "Detalles", en: "Details" }, es: { title: "Vamos a los detalles", hint: "Unas pocas preguntas sobre el tipo de web que has elegido." }, en: { title: "Let's get specific", hint: "A few questions about the kind of website you chose." } }
+  - { id: identity, art: [type-presentation, ready-logo, features-languages], chapter: idea, section: idea, stop: { es: "Nombre", en: "Name" }, es: { title: "¿Cómo se llama?", hint: "Si aún no tiene nombre, sigue adelante." }, en: { title: "What is it called?", hint: "If it has no name yet, just carry on." } }
+  - { id: audience, mark: action-contact, art: [reach-local, action-contact, reach-world], chapter: plan, section: audience, stop: { es: "Público", en: "Audience" }, es: { title: "¿A quién quieres llegar y para qué?", hint: "Imagina a una persona concreta, no a «todo el mundo»." }, en: { title: "Who is it for, and why?", hint: "Picture one real person, not “everyone”." } }
+  - { id: pages, art: [pages-home, pages-about, pages-contact], chapter: plan, section: pages, stop: { es: "Páginas", en: "Pages" }, es: { title: "¿Qué páginas te imaginas?", hint: "Decide cuáles habrá y qué contará cada una, o déjalo en nuestras manos." }, en: { title: "Which pages do you picture?", hint: "Decide which ones there will be and what each one says, or leave it to us." } }
+  - { id: frame, mark: nav_mode-define, art: [nav_style-classic, footer_style-columns], chapter: plan, section: frame, stop: { es: "Menú y pie", en: "Layout" }, es: { title: "¿Cómo serán el menú y el pie?", hint: "Son lo primero y lo último que se ve, y acompañan en todas las páginas." }, en: { title: "What about the menu and the footer?", hint: "They are the first and last things people see, and they appear on every page." } }
+  - { id: features, art: [features-gallery, features-booking, features-map], chapter: character, section: features, stop: { es: "Funciones", en: "Features" }, es: { title: "¿Qué debería poder hacer?", hint: "Solo lo que necesites el primer día." }, en: { title: "What should it be able to do?", hint: "Only what you need on day one." } }
+  - { id: style, mark: sector-arts, art: [style-warm, style-visual], chapter: character, section: style, stop: { es: "Estilo", en: "Style" }, es: { title: "¿Qué debería sentir quien la visite?", hint: "Quédate con la primera impresión." }, en: { title: "How should visitors feel?", hint: "Go with the first impression." } }
+  - { id: ready, art: [ready-texts, ready-photos, ready-hosting], chapter: build, section: launch, stop: { es: "Material", en: "Material" }, es: { title: "¿Qué tienes ya?", hint: "Si partes de cero, no marques nada." }, en: { title: "What do you already have?", hint: "Starting from scratch? Leave it blank." } }
+  - { id: launch, art: [how-self, how-delegate, updates-monthly], chapter: build, section: launch, stop: { es: "Plan", en: "Plan" }, es: { title: "¿Cómo la sacamos adelante?", hint: "Quién la hará y cuánto cambiará." }, en: { title: "How will it get done?", hint: "Who will build it and how often it will change." } }
+  - { id: dream, art: [pages-writers, pages-start, pages-origin], chapter: build, section: dream, stop: { es: "Sueños", en: "Dreams" }, es: { title: "¿Cómo es la web de tus sueños?", hint: "Lo que no haya cabido antes: una imagen, una manía, un deseo." }, en: { title: "What is your dream website like?", hint: "Anything that has not fitted yet: an image, a quirk, a wish." } }
+
+icons: [type, sector, lead, reach, action, pages_mode, pages, content_mode, nav_mode, nav_style, footer_mode, footer_style, features, style, ready, how, updates]
+thumbs: [nav_style, footer_style, style]
+# Dibujos de la pantalla final: «hand-» y su nombre.
+hand_icons: [document, send, builder, list, folder, ready]
+
+sections:
+  idea: { es: "La idea", en: "The idea" }
+  audience: { es: "Público y objetivo", en: "Audience and goal" }
+  pages: { es: "Páginas y contenido", en: "Pages and content" }
+  frame: { es: "Menú y pie", en: "Menu and footer" }
+  features: { es: "Funciones", en: "Features" }
+  style: { es: "Estilo", en: "Style" }
+  launch: { es: "Material y puesta en marcha", en: "Material and launch" }
+  dream: { es: "La web de tus sueños", en: "The dream website" }
+
+fields:
+  # 1. Tipo
+  - id: type
+    step: type
+    type: single
+    top: true
+    required: required_type
+    label: { es: "Tipo de web", en: "Kind of website" }
+    options:
+      - { id: portfolio, es: "Personal o portfolio", en: "Personal or portfolio", adds: { ideas: [gallery] } }
+      - { id: presentation, es: "Presentación de un negocio, proyecto o asociación", en: "Introducing a business, project or association" }
+      - { id: blog, es: "Blog", en: "Blog", adds: { features: [blog] } }
+      - { id: shop, es: "Tienda", en: "Shop" }
+      - { id: other, es: "Otro tipo", en: "Something else" }
+  - id: subtype
+    step: type
+    type: single
+    top: true
+    options_by: type
+    label: { es: "¿Cuál se acerca más?", en: "Which is the closest?" }
+    short: { es: "En concreto", en: "Specifically" }
+    option_sets:
+      portfolio:
+        - { id: cv, es: "Currículum", en: "CV", adds: { pages: [path] } }
+        - { id: creative, es: "Trabajos creativos", en: "Creative work", adds: { pages: [work_item] } }
+        - { id: personal, es: "Marca personal", en: "Personal brand", adds: { pages: [services] } }
+        - { id: student, es: "Estudios o primer empleo", en: "Studies or first job", adds: { pages: [training] } }
+        - { id: other, es: "Otro", en: "Other" }
+      presentation:
+        - { id: local, es: "Negocio con local", en: "Business with premises", adds: { pages: [place] } }
+        - { id: services, es: "Profesional o consulta", en: "Professional or practice", adds: { pages: [faq] } }
+        - { id: company, es: "Empresa", en: "Company", adds: { pages: [cases] } }
+        - { id: project, es: "Proyecto o producto", en: "Project or product", adds: { pages: [how] } }
+        - { id: association, es: "Asociación o colectivo", en: "Association or collective", adds: { pages: [join] } }
+        - { id: event, es: "Evento", en: "Event", adds: { pages: [schedule] } }
+        - { id: other, es: "Otro", en: "Other" }
+      blog:
+        - { id: diary, es: "Personal", en: "Personal" }
+        - { id: topic, es: "Especializado en un tema", en: "Focused on one topic" }
+        - { id: news, es: "Noticias o revista", en: "News or magazine", adds: { pages: [writers] } }
+        - { id: lessons, es: "Guías y tutoriales", en: "Guides and tutorials", adds: { pages: [start] } }
+        - { id: other, es: "Otro", en: "Other" }
+      shop:
+        - { id: physical, es: "Productos físicos", en: "Physical products" }
+        - { id: custom, es: "Piezas por encargo", en: "Made to order", adds: { pages: [orders] } }
+        - { id: digital, es: "Descargas o cursos", en: "Downloads or courses", adds: { pages: [access] } }
+        - { id: vouchers, es: "Bonos o servicios", en: "Vouchers or services", adds: { pages: [terms] } }
+        - { id: other, es: "Otro", en: "Other" }
+      other:
+        - { id: booking, es: "Reservas o citas", en: "Bookings or appointments" }
+        - { id: community, es: "Comunidad o foro", en: "Community or forum", adds: { features: [members] } }
+        - { id: learning, es: "Formación en línea", en: "Online learning", adds: { ideas: [members] } }
+        - { id: directory, es: "Directorio o buscador", en: "Directory or search", adds: { pages: [search] } }
+        - { id: tool, es: "Herramienta en línea", en: "Online tool", adds: { features: [app] } }
+        - { id: landing, es: "Una sola página", en: "A single page" }
+        - { id: other, es: "Ninguna de estas", en: "None of these" }
+  - { id: subtype_other, step: type, type: text, max: 80, top: optional, when: { type: [portfolio, presentation, blog, shop], subtype: [other] }, label: { es: "¿Cuál?", en: "Which one?" }, short: { es: "Otro", en: "Other" } }
+  - { id: type_other, step: type, type: text, max: 80, top: true, required: required_other, when: { type: [other], subtype: [other, null] }, label: { es: "¿Cuál tienes en mente?", en: "What do you have in mind?" }, short: { es: "Otro tipo", en: "Other kind" } }
+
+  # 2. Sector
+  - id: sector
+    step: sector
+    type: single
+    top: true
+    required: required_sector
+    label: { es: "Sector", en: "Field" }
+    groups:
+      culture: { es: "Cultura y comunicación", en: "Culture and communication" }
+      leisure: { es: "Turismo, ocio y eventos", en: "Tourism, leisure and events" }
+      people: { es: "Salud, educación y personas", en: "Health, education and people" }
+      trade: { es: "Comercio y productos", en: "Trade and products" }
+      pro: { es: "Técnica, oficios y servicios", en: "Technical work, trades and services" }
+      none: { es: "¿Ninguno encaja?", en: "None of these?" }
+    options:
+      - { id: audiovisual, es: "Cine y audiovisual", en: "Film and video", group: culture, adds: { pages: [projects], ideas: [gallery] } }
+      - { id: music, es: "Música y sonido", en: "Music and sound", group: culture, adds: { pages: [dates], ideas: [gallery] } }
+      - { id: arts, es: "Arte, diseño y cultura", en: "Art, design and culture", group: culture, adds: { ideas: [gallery] } }
+      - { id: publishing, es: "Libros, prensa y edición", en: "Books, press and publishing", group: culture, adds: { pages: [catalogue], ideas: [blog] } }
+      - { id: marketing, es: "Marketing y comunicación", en: "Marketing and communication", group: culture, adds: { pages: [cases] } }
+      - { id: tourism, es: "Turismo y alojamiento", en: "Tourism and accommodation", group: leisure, adds: { pages: [rooms], ideas: [booking, map, languages] } }
+      - { id: hospitality, es: "Restauración", en: "Restaurants and bars", group: leisure, adds: { pages: [card], ideas: [booking, map] } }
+      - { id: events, es: "Eventos y celebraciones", en: "Events and celebrations", group: leisure, adds: { pages: [cases], ideas: [form, gallery] } }
+      - { id: sport, es: "Deporte", en: "Sport", group: leisure, adds: { pages: [schedule], ideas: [booking] } }
+      - { id: psychology, es: "Psicología", en: "Psychology", group: people, adds: { ideas: [booking] } }
+      - { id: health, es: "Salud y bienestar", en: "Health and wellbeing", group: people, adds: { ideas: [booking] } }
+      - { id: beauty, es: "Belleza y estética", en: "Beauty", group: people, adds: { ideas: [booking, gallery] } }
+      - { id: education, es: "Educación", en: "Education", group: people, adds: { pages: [courses] } }
+      - { id: nonprofit, es: "Asociaciones y ONG", en: "Associations and NGOs", group: people, adds: { pages: [join, transparency] } }
+      - { id: sales, es: "Tiendas y comercio", en: "Shops and retail", group: trade, adds: { pages: [catalogue] } }
+      - { id: fashion, es: "Moda y complementos", en: "Fashion and accessories", group: trade, adds: { pages: [catalogue], ideas: [gallery] } }
+      - { id: food, es: "Agricultura y alimentación", en: "Farming and food", group: trade, adds: { pages: [origin], legal: [allergens] } }
+      - { id: realestate, es: "Inmobiliaria", en: "Property", group: trade, adds: { pages: [catalogue], ideas: [form] } }
+      - { id: motor, es: "Motor y transporte", en: "Vehicles and transport", group: trade, adds: { ideas: [form] } }
+      - { id: animals, es: "Animales", en: "Animals", group: trade, adds: { ideas: [form] } }
+      - { id: engineering, es: "Ingeniería e industria", en: "Engineering and industry", group: pro, adds: { pages: [projects] } }
+      - { id: technology, es: "Tecnología", en: "Technology", group: pro, adds: { pages: [cases] } }
+      - { id: construction, es: "Arquitectura y construcción", en: "Architecture and construction", group: pro, adds: { pages: [projects], ideas: [gallery] } }
+      - { id: trades, es: "Oficios y reparaciones", en: "Trades and repairs", group: pro, adds: { ideas: [form] } }
+      - { id: science, es: "Ciencia e investigación", en: "Science and research", group: pro, adds: { pages: [projects], ideas: [blog] } }
+      - { id: legal, es: "Derecho y asesoría", en: "Law and consultancy", group: pro, adds: { ideas: [form] } }
+      - { id: finance, es: "Finanzas y seguros", en: "Finance and insurance", group: pro, adds: { pages: [faq], ideas: [form] } }
+      - { id: other, es: "Otro", en: "Other", group: none }
+  - { id: sector_other, step: sector, type: text, max: 80, top: true, required: required_other, when: { sector: [other] }, label: { es: "¿Cuál?", en: "Which one?" }, short: { es: "Otro sector", en: "Other field" } }
+  - id: specialty
+    step: sector
+    type: single
+    top: true
+    options_by: sector
+    label: { es: "¿Y más en concreto?", en: "More specifically?" }
+    short: { es: "Especialidad", en: "Speciality" }
+    option_sets:
+      audiovisual: [{ id: film, es: "Cine y producción", en: "Film production" }, { id: video, es: "Vídeo para empresas", en: "Corporate video" }, { id: animation, es: "Animación y videojuegos", en: "Animation and games" }, { id: channel, es: "Canal en línea", en: "Online channel" }, { id: acting, es: "Interpretación y doblaje", en: "Acting and dubbing" }, { id: festival, es: "Festival o muestra", en: "Festival" }, { id: cinema, es: "Sala de cine", en: "Cinema" }, { id: other, es: "Otra", en: "Other" }]
+      music: [{ id: band, es: "Artista o grupo", en: "Artist or band" }, { id: producer, es: "Producción y estudio", en: "Production and studio" }, { id: label, es: "Sello o distribución", en: "Label or distribution" }, { id: podcast, es: "Pódcast y radio", en: "Podcasts and radio" }, { id: teacher, es: "Clases de música", en: "Music lessons" }, { id: venue, es: "Sala de conciertos", en: "Concert venue" }, { id: other, es: "Otra", en: "Other" }]
+      arts: [{ id: visual, es: "Artes visuales", en: "Visual arts" }, { id: photography, es: "Fotografía", en: "Photography" }, { id: design, es: "Diseño", en: "Design" }, { id: craft, es: "Artesanía", en: "Crafts" }, { id: stage, es: "Artes escénicas", en: "Performing arts" }, { id: museum, es: "Museo o sala de exposiciones", en: "Museum or gallery" }, { id: other, es: "Otra", en: "Other" }]
+      publishing: [{ id: author, es: "Autoría", en: "Author" }, { id: publisher, es: "Editorial", en: "Publisher" }, { id: bookshop, es: "Librería", en: "Bookshop" }, { id: press, es: "Prensa y revistas", en: "Press and magazines" }, { id: translation, es: "Traducción y corrección", en: "Translation and editing" }, { id: other, es: "Otra", en: "Other" }]
+      marketing: [{ id: agency, es: "Agencia", en: "Agency" }, { id: social, es: "Redes sociales", en: "Social media" }, { id: branding, es: "Marca e identidad", en: "Branding" }, { id: ads, es: "Posicionamiento y anuncios", en: "SEO and advertising" }, { id: other, es: "Otra", en: "Other" }]
+      tourism: [{ id: rural, es: "Casa rural", en: "Rural house", adds: { legal: [tourism] } }, { id: hotel, es: "Hotel u hostal", en: "Hotel or guest house", adds: { legal: [tourism] } }, { id: apartment, es: "Apartamento turístico", en: "Holiday apartment", adds: { legal: [tourism] } }, { id: camping, es: "Camping o albergue", en: "Campsite or hostel", adds: { legal: [tourism] } }, { id: guide, es: "Guía turística", en: "Tour guiding", adds: { legal: [tourism] } }, { id: activities, es: "Actividades y excursiones", en: "Activities and trips", adds: { legal: [tourism] } }, { id: other, es: "Otra", en: "Other" }]
+      hospitality: [{ id: restaurant, es: "Restaurante", en: "Restaurant" }, { id: bar, es: "Bar o sidrería", en: "Bar" }, { id: cafe, es: "Cafetería o pastelería", en: "Café or bakery" }, { id: catering, es: "Catering", en: "Catering" }, { id: takeaway, es: "Comida para llevar", en: "Takeaway" }, { id: other, es: "Otra", en: "Other" }]
+      events: [{ id: wedding, es: "Bodas", en: "Weddings" }, { id: party, es: "Fiestas y animación", en: "Parties and entertainment" }, { id: corporate, es: "Eventos de empresa", en: "Corporate events" }, { id: fair, es: "Ferias y congresos", en: "Fairs and conferences" }, { id: equipment, es: "Sonido, luces y carpas", en: "Sound, lighting and marquees" }, { id: other, es: "Otra", en: "Other" }]
+      sport: [{ id: gym, es: "Gimnasio o estudio", en: "Gym or studio" }, { id: club, es: "Club deportivo", en: "Sports club" }, { id: trainer, es: "Entrenamiento personal", en: "Personal training" }, { id: outdoor, es: "Montaña y aventura", en: "Outdoor and adventure" }, { id: race, es: "Pruebas y competiciones", en: "Races and competitions" }, { id: other, es: "Otra", en: "Other" }]
+      psychology: [{ id: adults, es: "Adultos", en: "Adults" }, { id: children, es: "Infancia", en: "Children" }, { id: couples, es: "Pareja y familia", en: "Couples and family" }, { id: work, es: "Organizaciones", en: "Organisations" }, { id: other, es: "Otra", en: "Other" }]
+      health: [{ id: clinic, es: "Clínica", en: "Clinic" }, { id: dental, es: "Odontología", en: "Dentistry" }, { id: physio, es: "Fisioterapia", en: "Physiotherapy" }, { id: nutrition, es: "Nutrición", en: "Nutrition" }, { id: wellness, es: "Yoga y bienestar", en: "Yoga and wellbeing" }, { id: pharmacy, es: "Farmacia y óptica", en: "Pharmacy and optician" }, { id: other, es: "Otra", en: "Other" }]
+      beauty: [{ id: hair, es: "Peluquería o barbería", en: "Hairdresser or barber" }, { id: aesthetics, es: "Estética", en: "Beauty salon" }, { id: makeup, es: "Maquillaje", en: "Make-up" }, { id: tattoo, es: "Tatuaje", en: "Tattoo" }, { id: other, es: "Otra", en: "Other" }]
+      education: [{ id: school, es: "Centro educativo", en: "School" }, { id: academy, es: "Academia", en: "Academy" }, { id: tutor, es: "Clases particulares", en: "Private tuition" }, { id: online, es: "En línea", en: "Online" }, { id: languages, es: "Idiomas", en: "Languages" }, { id: other, es: "Otra", en: "Other" }]
+      nonprofit: [{ id: social, es: "Social", en: "Social" }, { id: culture, es: "Cultural", en: "Cultural" }, { id: sport, es: "Deportiva", en: "Sport" }, { id: nature, es: "Naturaleza", en: "Nature" }, { id: neighbours, es: "Vecinal", en: "Neighbourhood" }, { id: other, es: "Otra", en: "Other" }]
+      sales: [{ id: retail, es: "Tienda de barrio", en: "Local shop" }, { id: wholesale, es: "Mayorista", en: "Wholesale" }, { id: home, es: "Hogar y decoración", en: "Home and decoration" }, { id: electronics, es: "Electrónica", en: "Electronics" }, { id: secondhand, es: "Segunda mano", en: "Second-hand" }, { id: other, es: "Otra", en: "Other" }]
+      fashion: [{ id: clothes, es: "Ropa", en: "Clothing" }, { id: shoes, es: "Calzado", en: "Footwear" }, { id: jewellery, es: "Joyería y bisutería", en: "Jewellery" }, { id: custom, es: "A medida", en: "Made to measure" }, { id: other, es: "Otra", en: "Other" }]
+      food: [{ id: farm, es: "Producción", en: "Farming" }, { id: processed, es: "Elaborados", en: "Prepared foods" }, { id: drinks, es: "Bebidas", en: "Drinks" }, { id: market, es: "Venta directa", en: "Direct sales" }, { id: other, es: "Otra", en: "Other" }]
+      realestate: [{ id: agency, es: "Agencia", en: "Agency" }, { id: owner, es: "Particular", en: "Private owner" }, { id: rental, es: "Alquiler", en: "Rentals" }, { id: developer, es: "Promotora", en: "Developer" }, { id: other, es: "Otra", en: "Other" }]
+      motor: [{ id: dealer, es: "Compraventa de vehículos", en: "Vehicle sales" }, { id: workshop, es: "Taller", en: "Garage" }, { id: hire, es: "Alquiler de vehículos", en: "Vehicle hire" }, { id: moving, es: "Mudanzas y reparto", en: "Removals and delivery" }, { id: passengers, es: "Taxi y viajeros", en: "Taxi and passengers" }, { id: other, es: "Otra", en: "Other" }]
+      animals: [{ id: vet, es: "Veterinaria", en: "Veterinary care" }, { id: grooming, es: "Peluquería y cuidado", en: "Grooming and care" }, { id: training, es: "Adiestramiento", en: "Training" }, { id: shelter, es: "Protectora", en: "Animal shelter" }, { id: other, es: "Otra", en: "Other" }]
+      engineering: [{ id: civil, es: "Civil", en: "Civil" }, { id: industrial, es: "Industrial", en: "Industrial" }, { id: energy, es: "Energía", en: "Energy" }, { id: environment, es: "Medioambiente", en: "Environment" }, { id: other, es: "Otra", en: "Other" }]
+      technology: [{ id: software, es: "Software", en: "Software" }, { id: data, es: "Datos e IA", en: "Data and AI" }, { id: support, es: "Soporte", en: "Support" }, { id: security, es: "Ciberseguridad", en: "Cybersecurity" }, { id: other, es: "Otra", en: "Other" }]
+      construction: [{ id: architecture, es: "Arquitectura", en: "Architecture" }, { id: building, es: "Obra", en: "Building" }, { id: renovation, es: "Reformas", en: "Renovation" }, { id: interior, es: "Interiorismo", en: "Interior design" }, { id: other, es: "Otra", en: "Other" }]
+      trades: [{ id: plumbing, es: "Fontanería y calefacción", en: "Plumbing and heating" }, { id: electricity, es: "Electricidad", en: "Electrical work" }, { id: carpentry, es: "Carpintería", en: "Carpentry" }, { id: cleaning, es: "Limpieza", en: "Cleaning" }, { id: gardening, es: "Jardinería", en: "Gardening" }, { id: other, es: "Otra", en: "Other" }]
+      science: [{ id: group, es: "Grupo de investigación", en: "Research group" }, { id: lab, es: "Laboratorio", en: "Laboratory" }, { id: outreach, es: "Divulgación", en: "Science communication" }, { id: researcher, es: "Perfil personal", en: "Personal profile" }, { id: other, es: "Otra", en: "Other" }]
+      legal: [{ id: lawyer, es: "Abogacía", en: "Law practice" }, { id: tax, es: "Fiscal", en: "Tax" }, { id: labour, es: "Laboral", en: "Employment" }, { id: paperwork, es: "Trámites", en: "Paperwork" }, { id: other, es: "Otra", en: "Other" }]
+      finance: [{ id: insurance, es: "Seguros", en: "Insurance" }, { id: advice, es: "Asesoramiento financiero", en: "Financial advice" }, { id: mortgages, es: "Hipotecas", en: "Mortgages" }, { id: accounting, es: "Contabilidad", en: "Accounting" }, { id: other, es: "Otra", en: "Other" }]
+  - { id: specialty_other, step: sector, type: text, max: 80, top: optional, when: { specialty: [other] }, label: { es: "¿Cuál?", en: "Which one?" }, short: { es: "Otra especialidad", en: "Other speciality" } }
+  - { id: practice, step: sector, type: single, when: { sector: [psychology, health, legal, finance] }, label: { es: "¿Ofrecerás servicios profesionales en esta web?", en: "Will you offer professional services on this website?" }, short: { es: "Servicios profesionales", en: "Professional services" }, options: [{ id: "yes", es: "Sí, atiendo a pacientes o clientes", en: "Yes, I see patients or clients", adds: { legal: [regulated] } }, { id: "no", es: "No, solo quiero informar o divulgar", en: "No, I only want to inform or educate" }] }
+  - { id: practice_reg, step: sector, type: single, when: { specialty: [vet, architecture] }, label: { es: "¿Ofrecerás tus servicios profesionales en esta web?", en: "Will you offer your professional services on this website?" }, short: { es: "Servicio profesional", en: "Professional service" }, options: [{ id: "yes", es: "Sí", en: "Yes", adds: { legal: [regulated] } }, { id: "no", es: "No, solo quiero informar o enseñar mi trabajo", en: "No, I only want to inform or show my work" }] }
+  - { id: others_work, step: sector, type: single, when: { sector: [arts, audiovisual, music, publishing] }, label: { es: "¿Publicarás obras de otras personas?", en: "Will you publish other people's work?" }, short: { es: "Obras ajenas", en: "Other people's work" }, options: [{ id: "yes", es: "Sí", en: "Yes", adds: { legal: [copyright] } }, { id: "no", es: "No, solo las mías", en: "No, only my own" }] }
+
+  # 3. A tu medida
+  - { id: activity, step: details, type: single, when: { type: [portfolio, presentation, blog, other] }, hint: { es: "Por ejemplo, si anuncias servicios, vendes algo o cobras por publicidad.", en: "For example, if you advertise services, sell something or earn from advertising." }, label: { es: "¿Formará parte de una actividad económica?", en: "Will it be part of an economic activity?" }, short: { es: "Actividad económica", en: "Economic activity" }, options: [{ id: "yes", es: "Sí", en: "Yes" }, { id: "no", es: "No", en: "No" }, { id: unsure, es: "No lo sé", en: "I don't know" }] }
+  - { id: works, step: details, type: single, when: { type: [portfolio] }, label: { es: "¿Cuántos trabajos enseñarás al principio?", en: "How many pieces will you show at first?" }, short: { es: "Trabajos", en: "Pieces" }, options: [{ id: few, es: "De 1 a 5", en: "1 to 5" }, { id: some, es: "De 6 a 20", en: "6 to 20" }, { id: many, es: "Más de 20", en: "More than 20", adds: { care: [categories] } }] }
+  - { id: cv_download, step: details, type: single, when: { type: [portfolio] }, label: { es: "¿Quieres ofrecer tu currículum en PDF?", en: "Do you want to offer your CV as a PDF?" }, short: { es: "Currículum en PDF", en: "CV as a PDF" }, options: [{ id: "yes", es: "Sí", en: "Yes" }, { id: "no", es: "No", en: "No" }] }
+  - { id: lead, step: details, type: rank, when: { type: [presentation] }, label: { es: "¿Qué debería verse primero?", en: "What should people see first?" }, short: { es: "Lo que se verá, por orden", en: "What people will see, in order" }, options: [{ id: offer, es: "Lo que ofreces", en: "What you offer" }, { id: people, es: "Quiénes sois", en: "Who you are" }, { id: results, es: "Los resultados", en: "The results" }, { id: place, es: "El lugar", en: "The place" }] }
+  - { id: prices, step: details, type: single, when: { type: [presentation] }, label: { es: "¿Mostrarás precios?", en: "Will you show prices?" }, short: { es: "Precios", en: "Prices" }, options: [{ id: "yes", es: "Sí", en: "Yes" }, { id: from, es: "Solo orientativos («desde…»)", en: "Only as a guide (“from…”)" }, { id: "no", es: "No", en: "No" }] }
+  - { id: event_date, step: details, type: text, when: { type: [presentation], subtype: [event] }, label: { es: "¿Cuándo y dónde será?", en: "When and where will it be?" }, short: { es: "Fecha y lugar", en: "Date and place" } }
+  - { id: authors, step: details, type: single, when: { type: [blog] }, label: { es: "¿Quién escribirá?", en: "Who will write?" }, short: { es: "Autoría", en: "Authors" }, options: [{ id: one, es: "Una persona", en: "One person" }, { id: several, es: "Varias", en: "Several people" }] }
+  - { id: formats, step: details, type: rank, when: { type: [blog] }, label: { es: "¿Qué publicarás?", en: "What will you publish?" }, short: { es: "Formatos, por orden", en: "Formats, in order" }, options: [{ id: text, es: "Textos", en: "Writing" }, { id: photo, es: "Fotografía", en: "Photography" }, { id: audio, es: "Pódcast", en: "Podcasts", adds: { care: [media] } }, { id: video, es: "Vídeo", en: "Video", adds: { care: [media] } }] }
+  - { id: comments, step: details, type: single, when: { type: [blog] }, label: { es: "¿Quieres comentarios?", en: "Do you want comments?" }, short: { es: "Comentarios", en: "Comments" }, options: [{ id: "yes", es: "Sí", en: "Yes", adds: { care: [moderation], legal: [privacy] } }, { id: "no", es: "No", en: "No" }] }
+  - &catalogue { id: catalogue, step: details, type: single, when: { type: [shop] }, label: { es: "¿Cuántos productos tendrás?", en: "How many products will you have?" }, short: { es: "Productos", en: "Products" }, options: [{ id: few, es: "De 1 a 20", en: "1 to 20" }, { id: some, es: "De 21 a 200", en: "21 to 200" }, { id: many, es: "Más de 200", en: "More than 200", adds: { care: [categories] } }] }
+  - &buy_how { id: buy_how, step: details, type: multi, when: { type: [shop] }, hint: { es: "Puedes combinarlas: la web también puede ser solo un escaparate.", en: "You can combine them: the website can also be just a shop window." }, label: { es: "¿Dónde se comprará?", en: "Where will people buy?" }, short: { es: "Dónde se compra", en: "Where to buy" }, options: [{ id: own, es: "En la propia web", en: "On the website itself", adds: { features: [shop] } }, { id: external, es: "En otra plataforma, como Amazon o Etsy", en: "On another platform, such as Amazon or Etsy", adds: { care: [channels], missing: [links] } }, { id: message, es: "Por encargo: teléfono, correo o mensajería", en: "To order: by phone, email or messaging" }, { id: offline, es: "En persona", en: "In person" }] }
+  - &sell_where { id: sell_where, step: details, type: multi, options_by: sector, when: { type: [shop], buy_how: [external] }, hint: { es: "Marca todas las que uses o quieras usar.", en: "Tick every one you use or want to use." }, label: { es: "¿En qué plataformas venderás?", en: "Which platforms will you sell on?" }, short: { es: "Plataformas de venta", en: "Sales platforms" }, option_sets: { audiovisual: [{ id: vod, es: "Filmin o Vimeo On Demand", en: "Filmin or Vimeo On Demand" }, { id: amazon, es: "Amazon", en: "Amazon" }, { id: games, es: "Steam o itch.io", en: "Steam or itch.io" }, { id: other, es: "Otra", en: "Another one" }], music: [{ id: bandcamp, es: "Bandcamp", en: "Bandcamp" }, { id: beatport, es: "Beatport", en: "Beatport" }, { id: merch, es: "Una tienda de camisetas y recuerdos", en: "A merchandise store" }, { id: other, es: "Otra", en: "Another one" }], arts: [{ id: etsy, es: "Etsy", en: "Etsy" }, { id: print, es: "Impresión bajo demanda, como Redbubble", en: "Print on demand, such as Redbubble" }, { id: gallery, es: "Una galería en línea, como Saatchi Art", en: "An online gallery, such as Saatchi Art" }, { id: stock, es: "Bancos de imágenes", en: "Stock libraries" }, { id: other, es: "Otra", en: "Another one" }], publishing: [{ id: amazon, es: "Amazon (KDP)", en: "Amazon (KDP)" }, { id: bookshops, es: "Librerías en línea, como Todostuslibros", en: "Online bookshops, such as Bookshop.org" }, { id: audio, es: "Audiolibros, como Audible", en: "Audiobooks, such as Audible" }, { id: other, es: "Otra", en: "Another one" }], education: [{ id: courses, es: "Cursos, como Udemy o Domestika", en: "Courses, such as Udemy or Domestika" }, { id: downloads, es: "Descargas, como Gumroad o Hotmart", en: "Downloads, such as Gumroad or Hotmart" }, { id: other, es: "Otra", en: "Another one" }], fashion: [{ id: amazon, es: "Amazon", en: "Amazon" }, { id: zalando, es: "Zalando", en: "Zalando" }, { id: secondhand, es: "Vinted o Wallapop", en: "Vinted or Wallapop" }, { id: etsy, es: "Etsy", en: "Etsy" }, { id: social, es: "Instagram o TikTok", en: "Instagram or TikTok" }, { id: other, es: "Otra", en: "Another one" }], food: [{ id: amazon, es: "Amazon", en: "Amazon" }, { id: gourmet, es: "Una tienda especializada", en: "A specialist shop" }, { id: delivery, es: "Reparto, como Glovo o Uber Eats", en: "Delivery, such as Glovo or Uber Eats" }, { id: other, es: "Otra", en: "Another one" }], hospitality: [{ id: delivery, es: "Reparto, como Glovo o Uber Eats", en: "Delivery, such as Glovo or Uber Eats" }, { id: vouchers, es: "Bonos regalo, como Smartbox", en: "Gift vouchers, such as Smartbox" }, { id: other, es: "Otra", en: "Another one" }], default: [{ id: amazon, es: "Amazon", en: "Amazon" }, { id: etsy, es: "Etsy", en: "Etsy" }, { id: ebay, es: "eBay", en: "eBay" }, { id: secondhand, es: "Wallapop o Vinted", en: "Wallapop or Vinted" }, { id: social, es: "Instagram, Facebook o TikTok", en: "Instagram, Facebook or TikTok" }, { id: downloads, es: "Descargas o cursos, como Hotmart o Udemy", en: "Downloads or courses, such as Hotmart or Udemy" }, { id: other, es: "Otra", en: "Another one" }] } }
+  - &sell_other { id: sell_where_other, step: details, type: text, when: { type: [shop], sell_where: [other] }, label: { es: "¿En qué otra plataforma?", en: "Which other platform?" }, short: { es: "Otra plataforma de venta", en: "Other sales platform" }, max: 80 }
+  - &booking_how { id: booking_how, step: details, type: multi, when: { specialty: [rural, hotel, apartment, camping, guide, activities, restaurant, bar, cafe, takeaway, catering] }, hint: { es: "Si no hay reservas, déjalo en blanco.", en: "If there are no bookings, leave it blank." }, label: { es: "¿Cómo se reservará?", en: "How will people book?" }, short: { es: "Forma de reservar", en: "Way of booking" }, options: [{ id: own, es: "En la propia web", en: "On the website itself", adds: { features: [booking] } }, { id: external, es: "En otra plataforma, con un enlace", en: "On another platform, through a link", adds: { care: [channels], missing: [links] } }, { id: direct, es: "Por teléfono, correo o mensajería", en: "By phone, email or messaging" }] }
+  - { <<: *booking_how, step: details, when: { subtype: [booking] }, unless: { specialty: [rural, hotel, apartment, camping, guide, activities, restaurant, bar, cafe, takeaway, catering] } }
+  - &booking_where { id: booking_where, step: details, type: multi, options_by: sector, when: { booking_how: [external] }, hint: { es: "Marca todas las que uses o quieras usar.", en: "Tick every one you use or want to use." }, label: { es: "¿En qué plataformas se reservará?", en: "Which platforms will take bookings?" }, short: { es: "Plataformas de reserva", en: "Booking platforms" }, option_sets: { tourism: [{ id: booking, es: "Booking.com", en: "Booking.com" }, { id: airbnb, es: "Airbnb", en: "Airbnb" }, { id: vrbo, es: "Vrbo", en: "Vrbo" }, { id: rural, es: "Escapada Rural u otro portal rural", en: "A rural tourism portal" }, { id: activities, es: "GetYourGuide o Civitatis", en: "GetYourGuide or Civitatis" }, { id: other, es: "Otra", en: "Another one" }], hospitality: [{ id: tables, es: "TheFork", en: "TheFork" }, { id: covers, es: "CoverManager", en: "CoverManager" }, { id: google, es: "Google", en: "Google" }, { id: other, es: "Otra", en: "Another one" }], psychology: [{ id: doctoralia, es: "Doctoralia", en: "Doctoralia" }, { id: agenda, es: "Una agenda en línea, como Calendly", en: "An online calendar, such as Calendly" }, { id: other, es: "Otra", en: "Another one" }], health: [{ id: doctoralia, es: "Doctoralia o Top Doctors", en: "Doctoralia or Top Doctors" }, { id: agenda, es: "Una agenda en línea, como Calendly", en: "An online calendar, such as Calendly" }, { id: other, es: "Otra", en: "Another one" }], beauty: [{ id: salon, es: "Treatwell, Booksy o Fresha", en: "Treatwell, Booksy or Fresha" }, { id: agenda, es: "Una agenda en línea, como Calendly", en: "An online calendar, such as Calendly" }, { id: other, es: "Otra", en: "Another one" }], sport: [{ id: courts, es: "Playtomic", en: "Playtomic" }, { id: agenda, es: "Una agenda en línea, como Calendly", en: "An online calendar, such as Calendly" }, { id: other, es: "Otra", en: "Another one" }], default: [{ id: agenda, es: "Una agenda en línea, como Calendly", en: "An online calendar, such as Calendly" }, { id: google, es: "Google", en: "Google" }, { id: other, es: "Otra", en: "Another one" }] } }
+  - &booking_other { id: booking_where_other, step: details, type: text, when: { booking_where: [other] }, label: { es: "¿En qué otra plataforma?", en: "Which other platform?" }, short: { es: "Otra plataforma de reserva", en: "Other booking platform" }, max: 80 }
+  - &payments { id: payments, step: details, type: multi, when: { type: [shop], buy_how: [own] }, label: { es: "¿Cómo se podrá pagar?", en: "How will people pay?" }, short: { es: "Formas de pago", en: "Payment methods" }, options: [{ id: card, es: "Tarjeta", en: "Card" }, { id: bizum, es: "Bizum", en: "Bizum" }, { id: paypal, es: "PayPal", en: "PayPal" }, { id: transfer, es: "Transferencia", en: "Bank transfer" }] }
+  - { id: sells_now, step: details, type: single, when: { type: [shop] }, label: { es: "¿Ya vendes?", en: "Are you already selling?" }, short: { es: "Venta actual", en: "Current sales" }, options: [{ id: "no", es: "Todavía no", en: "Not yet" }, { id: offline, es: "Sí, en persona", en: "Yes, in person" }, { id: online, es: "Sí, en otra plataforma", en: "Yes, on another platform" }] }
+  - { id: move, step: details, type: single, when: { sells_now: [online], buy_how: [own] }, label: { es: "¿Traerás a tu web lo que vendes allí?", en: "Will you bring what you sell there to your website?" }, short: { es: "Traslado", en: "Move" }, options: [{ id: "yes", es: "Sí, todo o una parte", en: "Yes, all or part of it", adds: { missing: [export] } }, { id: "no", es: "No, seguirá allí", en: "No, it will stay there" }] }
+  - { id: shipping, step: details, type: single, when: { type: [shop], subtype: [physical, custom], buy_how: [own, message] }, label: { es: "¿Hasta dónde enviarás?", en: "How far will you ship?" }, short: { es: "Envíos", en: "Shipping" }, options: [{ id: pickup, es: "Solo recogida", en: "Pickup only" }, { id: national, es: "España", en: "Spain" }, { id: eu, es: "Unión Europea", en: "European Union", adds: { care: [shipping] } }, { id: world, es: "Todo el mundo", en: "Worldwide", adds: { care: [shipping] } }] }
+  - { id: orders_how, step: details, type: single, when: { specialty: [restaurant, bar, cafe, takeaway, catering] }, label: { es: "¿Habrá pedidos para llevar o a domicilio?", en: "Will there be takeaway or delivery orders?" }, short: { es: "Pedidos de comida", en: "Food orders" }, options: [{ id: "no", es: "No", en: "No" }, { id: phone, es: "Sí, por teléfono o mensajería", en: "Yes, by phone or messaging" }, { id: external, es: "Sí, con Glovo, Just Eat o Uber Eats", en: "Yes, through Glovo, Just Eat or Uber Eats", adds: { care: [channels], missing: [links] } }, { id: own, es: "Sí, en la propia web", en: "Yes, on the website itself", adds: { features: [shop] } }] }
+  - &tickets { id: tickets, step: details, type: single, when: { specialty: [festival, cinema, band, venue, stage, museum, fair, race] }, label: { es: "¿Cómo se conseguirán las entradas?", en: "How will people get tickets?" }, short: { es: "Entradas", en: "Tickets" }, options: [{ id: none, es: "No hacen falta entradas", en: "No tickets needed" }, { id: door, es: "En taquilla o en persona", en: "At the door or in person" }, { id: external, es: "En otra plataforma, como Eventbrite o Ticketmaster", en: "On another platform, such as Eventbrite or Ticketmaster", adds: { care: [channels], missing: [links] } }, { id: own, es: "En la propia web", en: "On the website itself", adds: { features: [shop] } }] }
+  - { <<: *tickets, step: details, when: { subtype: [event] }, unless: { specialty: [festival, cinema, band, venue, stage, museum, fair, race] } }
+  - { id: donations, step: details, type: single, when: { sector: [nonprofit] }, label: { es: "¿Se podrá donar?", en: "Will people be able to donate?" }, short: { es: "Donaciones", en: "Donations" }, options: [{ id: "no", es: "No", en: "No" }, { id: transfer, es: "Por transferencia o Bizum, con los datos a la vista", en: "By bank transfer, with the details on show" }, { id: external, es: "En otra plataforma, como Teaming o GoFundMe", en: "On another platform, such as Teaming or GoFundMe", adds: { care: [channels], missing: [links] } }, { id: own, es: "En la propia web", en: "On the website itself", adds: { features: [shop] } }] }
+  - &classes { id: classes_where, step: details, type: multi, when: { sector: [education] }, label: { es: "¿Dónde se darán las clases?", en: "Where will classes take place?" }, short: { es: "Clases", en: "Classes" }, options: [{ id: person, es: "En persona", en: "In person" }, { id: call, es: "Por videollamada", en: "By video call" }, { id: external, es: "En otra plataforma, como Moodle, Classroom o Udemy", en: "On another platform, such as Moodle, Classroom or Udemy", adds: { care: [channels], missing: [links] } }, { id: own, es: "En una zona privada de la web", en: "In a private area of the website", adds: { features: [members] } }] }
+  - { <<: *classes, step: details, when: { subtype: [learning] }, unless: { sector: [education] } }
+  - { id: ads_where, step: details, type: multi, when: { sector: [realestate, motor] }, hint: { es: "Si no anuncias inmuebles ni vehículos, déjalo en blanco.", en: "If you do not list property or vehicles, leave it blank." }, label: { es: "¿Dónde se verán los anuncios de inmuebles o vehículos?", en: "Where will property or vehicle listings appear?" }, short: { es: "Anuncios", en: "Listings" }, options: [{ id: own, es: "En la propia web", en: "On the website itself" }, { id: portals, es: "En portales, como Idealista, Fotocasa o Coches.net", en: "On portals, such as Idealista or AutoScout24", adds: { care: [channels], missing: [links] } }, { id: classifieds, es: "En Wallapop o Milanuncios", en: "On classified ad sites", adds: { care: [channels], missing: [links] } }] }
+  - &media_where { id: media_where, step: details, type: multi, when: { sector: [audiovisual, music] }, hint: { es: "Lo habitual es subirlos a una plataforma y mostrarlos en la web.", en: "They are usually uploaded to a platform and shown on the website." }, label: { es: "¿Dónde estarán los vídeos o el audio?", en: "Where will the video or audio live?" }, short: { es: "Vídeos y audio", en: "Video and audio" }, options: [{ id: youtube, es: "YouTube o Vimeo", en: "YouTube or Vimeo", adds: { care: [media] } }, { id: spotify, es: "Spotify, Apple Music u otra de escucha", en: "Spotify, Apple Music or another listening service", adds: { care: [media] } }, { id: bandcamp, es: "Bandcamp o SoundCloud", en: "Bandcamp or SoundCloud", adds: { care: [media] } }, { id: podcasts, es: "Una plataforma de pódcast, como iVoox", en: "A podcast host", adds: { care: [media] } }, { id: own, es: "Alojados en la propia web", en: "Hosted on the website itself", adds: { care: [media] } }] }
+  - { <<: *media_where, step: details, when: { formats: [audio, video] }, unless: { sector: [audiovisual, music] } }
+  - { id: similar, step: details, type: longtext, when: { type: [other] }, label: { es: "¿Conoces alguna web parecida?", en: "Do you know a similar website?" }, short: { es: "Webs parecidas", en: "Similar websites" } }
+
+  # 4. Nombre y dominio
+  - { id: name, step: identity, type: text, max: 80, top: true, missing: name, label: { es: "Nombre de la web, marca o persona", en: "Name of the website, brand or person" }, short: { es: "Nombre", en: "Name" } }
+  - { id: tagline, step: identity, type: text, max: 160, top: true, label: { es: "Explícalo en una frase", en: "Explain it in one sentence" }, short: { es: "En una frase", en: "In one sentence" } }
+  - { id: domain_status, step: identity, type: single, top: true, missing: domain_none, hint: { es: "Es la dirección de tu web, como merekai.es. Se alquila por años.", en: "It is your website's address, like merekai.es. You rent it by the year." }, label: { es: "¿Tienes dominio?", en: "Do you have a domain?" }, short: { es: "Dominio", en: "Domain" }, options: [{ id: owned, es: "Sí, ya es mío", en: "Yes, it is mine", doc: { es: "Registrado", en: "Registered" } }, { id: wanted, es: "No, pero sé cuál quiero", en: "No, but I know which one I want", doc: { es: "Elegido, sin registrar", en: "Chosen, not registered" }, adds: { missing: [domain_check] } }, { id: none, es: "Todavía no", en: "Not yet", doc: { es: "Sin dominio", en: "No domain yet" }, adds: { missing: [domain_none] } }] }
+  - { id: domain, step: identity, type: domain, max: 253, top: true, when: { domain_status: [owned, wanted] }, label: { es: "¿Cuál es?", en: "Which one?" }, short: { es: "Dirección", en: "Address" } }
+  - { id: domain_alt, step: identity, type: domain, max: 253, when: { domain_status: [wanted] }, label: { es: "¿Y si está ocupado?", en: "What if it is taken?" }, short: { es: "Alternativa", en: "Alternative" } }
+  - { id: domain_access, step: identity, type: single, when: { domain_status: [owned] }, label: { es: "¿Puedes entrar en la cuenta donde se registró?", en: "Can you log in to the account it was registered with?" }, short: { es: "Acceso al dominio", en: "Access to the domain" }, options: [{ id: "yes", es: "Sí", en: "Yes" }, { id: "no", es: "No", en: "No", adds: { missing: [domain_access] } }, { id: unsure, es: "No lo sé", en: "I don't know", adds: { missing: [domain_access] } }] }
+
+  # 5. Público y objetivo
+  - { id: audience, step: audience, type: longtext, top: true, missing: audience, label: { es: "Describe a esa persona", en: "Describe that person" }, short: { es: "Público", en: "Audience" } }
+  - { id: reach, step: audience, type: single, top: true, missing: reach, label: { es: "¿Dónde está?", en: "Where are they?" }, short: { es: "Alcance", en: "Reach" }, options: [{ id: local, es: "En mi zona", en: "In my area", adds: { care: [local] } }, { id: national, es: "En todo el país", en: "Across the country" }, { id: world, es: "En cualquier lugar", en: "Anywhere" }] }
+  - id: action
+    step: audience
+    type: rank
+    top: true
+    missing: action
+    label: { es: "¿Qué debería hacer al llegar?", en: "What should they do when they arrive?" }
+    short: { es: "Acciones, por orden", en: "Actions, in order" }
+    options:
+      - { id: contact, es: "Escribirme o llamarme", en: "Write to me or call me" }
+      - { id: buy, es: "Comprar", en: "Buy" }
+      - { id: book, es: "Reservar", en: "Book" }
+      - { id: read, es: "Leer", en: "Read", adds: { ideas: [blog] } }
+      - { id: join, es: "Participar o suscribirse", en: "Join or subscribe", adds: { ideas: [newsletter] } }
+      - { id: discover, es: "Conocer mi trabajo", en: "Discover my work" }
+  - { id: contact_how, step: audience, type: single, when: { action: [contact] }, label: { es: "¿Cómo te contactarán?", en: "How will they contact you?" }, short: { es: "Contacto", en: "Contact" }, options: [{ id: direct, es: "Por teléfono, correo o mensajería", en: "By phone, email or messaging" }, { id: form, es: "Con un formulario en la web", en: "With a form on the website", adds: { features: [form] } }, { id: both, es: "De las dos formas", en: "Both ways", adds: { features: [form] } }] }
+  - { <<: *buy_how, step: audience, when: { type: [portfolio, presentation, blog, other], action: [buy] }, unless: {} }
+  - { <<: *sell_where, step: audience, when: { type: [portfolio, presentation, blog, other], buy_how: [external] }, unless: {} }
+  - { <<: *sell_other, step: audience, when: { type: [portfolio, presentation, blog, other], sell_where: [other] }, unless: {} }
+  - { <<: *booking_how, step: audience, when: { action: [book] }, unless: { specialty: [rural, hotel, apartment, camping, guide, activities, restaurant, bar, cafe, takeaway, catering], subtype: [booking] } }
+  - { <<: *booking_where, step: audience, when: { booking_how: [external] }, unless: { specialty: [rural, hotel, apartment, camping, guide, activities, restaurant, bar, cafe, takeaway, catering], subtype: [booking] } }
+  - { <<: *booking_other, step: audience, when: { booking_where: [other] }, unless: { specialty: [rural, hotel, apartment, camping, guide, activities, restaurant, bar, cafe, takeaway, catering], subtype: [booking] } }
+
+  # 6. Páginas y contenido
+  - { id: pages_mode, step: pages, type: single, top: true, missing: pages, label: { es: "Las páginas", en: "The pages" }, short: { es: "Elección de páginas", en: "Choice of pages" }, options: [{ id: choose, es: "Quiero elegirlas", en: "I want to choose them", doc: false }, { id: inspire, es: "Lo dejo a tu inspiración", en: "I'll leave it to your inspiration" }] }
+  - { id: pages, step: pages, type: pages, top: true, missing: pages, when: { pages_mode: [choose] }, hint: { es: "Solo hemos marcado Inicio. Añade las que necesites; con pocas basta para empezar.", en: "We have only ticked Home. Add the ones you need; a few are enough to start." }, label: { es: "¿Cuáles quieres?", en: "Which ones do you want?" }, short: { es: "Páginas", en: "Pages" } }
+  - { id: pages_other, step: pages, type: text, top: true, when: { pages_mode: [choose] }, label: { es: "¿Alguna más?", en: "Any others?" }, short: { es: "Otras páginas", en: "Other pages" } }
+  - { id: content_mode, step: pages, type: single, top: true, missing: content, when: { pages_mode: [choose] }, label: { es: "Lo que cuenta cada una", en: "What each one says" }, short: { es: "Contenido de las páginas", en: "Page content" }, options: [{ id: define, es: "Quiero definirlo página a página", en: "I want to define it page by page", doc: false }, { id: inspire, es: "Lo dejo a tu inspiración", en: "I'll leave it to your inspiration" }] }
+  - { id: content, step: pages, type: content, top: true, when: { pages_mode: [choose], content_mode: [define] }, hint: { es: "Abre cada página y marca lo que quieras ver en ella. Las que dejes en blanco quedarán como pendientes.", en: "Open each page and tick what you want on it. Any you leave blank will be listed as to do." }, label: { es: "Página a página", en: "Page by page" }, short: { es: "Contenido", en: "Content" } }
+
+  # 7. Menú y pie
+  - { id: nav_mode, step: frame, type: single, top: true, missing: nav, label: { es: "El menú de navegación", en: "The navigation menu" }, short: { es: "Menú", en: "Menu" }, options: [{ id: define, es: "Quiero definirlo", en: "I want to define it", doc: false }, { id: inspire, es: "Lo dejo a tu inspiración", en: "I'll leave it to your inspiration" }] }
+  - { id: nav_style, step: frame, type: single, when: { nav_mode: [define] }, label: { es: "¿Cómo te lo imaginas?", en: "How do you picture it?" }, short: { es: "Forma del menú", en: "Menu layout" }, options: [{ id: classic, es: "Clásico: logo a un lado y enlaces al otro", en: "Classic: logo on one side, links on the other" }, { id: centered, es: "Centrado: logo en medio y enlaces debajo", en: "Centred: logo in the middle, links below" }, { id: compact, es: "Recogido: un botón que despliega el menú", en: "Tucked away: a button that opens the menu", adds: { care: [compact_nav] } }, { id: side, es: "Lateral: una columna siempre visible", en: "Sidebar: a column that is always visible" }] }
+  - { id: nav_items, step: frame, type: nav_items, when: { nav_mode: [define], pages_mode: [choose] }, hint: { es: "Las que no marques seguirán existiendo, pero se llegará a ellas desde otras páginas.", en: "Any you leave out will still exist, but people will reach them from other pages." }, label: { es: "¿Qué páginas saldrán en él?", en: "Which pages will appear in it?" }, short: { es: "Páginas en el menú", en: "Pages in the menu" } }
+  - { id: nav_extras, step: frame, type: multi, when: { nav_mode: [define] }, label: { es: "¿Y algo más?", en: "Anything else?" }, short: { es: "Extras del menú", en: "Menu extras" }, options: [{ id: button, es: "Botón destacado", en: "Highlighted button" }, { id: search, es: "Buscador", en: "Search" }, { id: language, es: "Cambio de idioma", en: "Language switch", adds: { features: [languages] } }, { id: phone, es: "Teléfono", en: "Phone number" }, { id: social, es: "Redes sociales", en: "Social media" }, { id: cart, es: "Carrito", en: "Basket" }, { id: login, es: "Acceso de usuarios", en: "User login", adds: { features: [members] } }] }
+  - { id: nav_button, step: frame, type: text, max: 40, when: { nav_mode: [define], nav_extras: [button] }, label: { es: "¿Qué dirá el botón?", en: "What will the button say?" }, short: { es: "Texto del botón", en: "Button text" } }
+  - { id: nav_sticky, step: frame, type: single, when: { nav_mode: [define] }, label: { es: "Al bajar por la página, ¿sigue a la vista?", en: "Does it stay in view as people scroll?" }, short: { es: "Menú siempre visible", en: "Menu always visible" }, options: [{ id: "yes", es: "Sí", en: "Yes" }, { id: "no", es: "No", en: "No" }] }
+  - { id: footer_mode, step: frame, type: single, top: true, missing: footer, label: { es: "El pie de página", en: "The footer" }, short: { es: "Pie", en: "Footer" }, options: [{ id: define, es: "Quiero definirlo", en: "I want to define it", doc: false }, { id: inspire, es: "Lo dejo a tu inspiración", en: "I'll leave it to your inspiration" }] }
+  - { id: footer_style, step: frame, type: single, when: { footer_mode: [define] }, label: { es: "¿Cómo te lo imaginas?", en: "How do you picture it?" }, short: { es: "Forma del pie", en: "Footer layout" }, options: [{ id: minimal, es: "Mínimo: una sola línea", en: "Minimal: a single line" }, { id: columns, es: "Ordenado: varias columnas de enlaces", en: "Organised: several columns of links" }, { id: closing, es: "Protagonista: un gran mensaje de cierre", en: "Bold: a large closing message" }] }
+  - { id: footer_items, step: frame, type: multi, when: { footer_mode: [define] }, label: { es: "¿Qué llevará?", en: "What will it include?" }, short: { es: "Contenido del pie", en: "Footer content" }, options: [{ id: menu, es: "Enlaces a las páginas", en: "Links to pages" }, { id: contact, es: "Datos de contacto", en: "Contact details" }, { id: hours, es: "Horario", en: "Opening hours" }, { id: map, es: "Mapa", en: "Map", adds: { features: [map] } }, { id: social, es: "Redes sociales", en: "Social media" }, { id: newsletter, es: "Alta en el boletín", en: "Newsletter sign-up", adds: { features: [newsletter] } }, { id: legal, es: "Textos legales", en: "Legal pages" }, { id: credits, es: "Créditos", en: "Credits" }] }
+  - { id: footer_text, step: frame, type: text, when: { footer_mode: [define] }, label: { es: "¿Una frase para despedirte?", en: "A line to say goodbye?" }, short: { es: "Frase de cierre", en: "Closing line" } }
+
+  # 8. Funciones
+  - id: features
+    step: features
+    type: features
+    top: true
+    label: { es: "Funciones", en: "Features" }
+    options:
+      - { id: form, es: "Formulario de contacto", en: "Contact form", adds: { legal: [privacy] } }
+      - { id: blog, es: "Blog o noticias", en: "Blog or news" }
+      - { id: gallery, es: "Galería", en: "Gallery" }
+      - { id: shop, es: "Pago en línea", en: "Online payment", adds: { legal: [privacy, shop, accessibility] } }
+      - { id: booking, es: "Reservas o citas", en: "Bookings or appointments", adds: { legal: [privacy] } }
+      - { id: members, es: "Zona privada", en: "Private area", adds: { legal: [privacy] } }
+      - { id: languages, es: "Varios idiomas", en: "Several languages", adds: { care: [languages] } }
+      - { id: newsletter, es: "Boletín por correo", en: "Email newsletter", adds: { legal: [privacy] } }
+      - { id: map, es: "Mapa y cómo llegar", en: "Map and directions" }
+      - { id: app, es: "Herramienta propia en línea", en: "Your own online tool" }
+  - { id: data_kind, step: features, type: multi, when: { active_features: [form, booking, members, shop, app] }, hint: { es: "Marca solo lo que vayas a pedir: cuanto menos, más sencillo. Si no lo sabes, déjalo en blanco.", en: "Tick only what you will ask for: the less, the simpler. If you don't know, leave it blank." }, label: { es: "¿Qué datos pedirá la web?", en: "What data will the website ask for?" }, short: { es: "Datos que se piden", en: "Data requested" }, options: [{ id: basic, es: "Nombre y contacto", en: "Name and contact details", adds: { legal: [privacy] } }, { id: health, es: "Salud o motivo de una consulta sanitaria", en: "Health or the reason for a health appointment", adds: { legal: [privacy, health] } }, { id: minors, es: "Datos de menores", en: "Data about minors", adds: { legal: [privacy, minors] } }] }
+  - { id: form_purpose, step: features, type: single, when: { active_features: [form] }, label: { es: "¿Para qué te escribirán?", en: "What will people write to you about?" }, short: { es: "Formulario", en: "Form" }, options: [{ id: general, es: "Consultas", en: "Questions" }, { id: quote, es: "Presupuestos", en: "Quotes" }, { id: both, es: "Ambas cosas", en: "Both" }] }
+  - { id: gallery_media, step: features, type: single, when: { active_features: [gallery] }, label: { es: "¿Qué enseñará la galería?", en: "What will the gallery show?" }, short: { es: "Galería", en: "Gallery" }, options: [{ id: photos, es: "Fotos", en: "Photos" }, { id: videos, es: "Vídeos", en: "Videos", adds: { care: [media] } }, { id: both, es: "Fotos y vídeos", en: "Photos and videos", adds: { care: [media] } }] }
+  - { <<: *media_where, step: features, when: { gallery_media: [videos, both] }, unless: { sector: [audiovisual, music], formats: [audio, video] } }
+  - { <<: *catalogue, step: features, when: { type: [portfolio, presentation, blog, other], active_features: [shop] }, unless: { tickets: [own], donations: [own], orders_how: [own] } }
+  - { <<: *payments, step: features, when: { type: [portfolio, presentation, blog, other], active_features: [shop] } }
+  - { id: booking_what, step: features, type: single, when: { active_features: [booking] }, label: { es: "¿Qué se reservará?", en: "What will people book?" }, short: { es: "Reservas", en: "Bookings" }, options: [{ id: appointment, es: "Una cita", en: "An appointment" }, { id: table, es: "Una mesa", en: "A table" }, { id: room, es: "Un alojamiento", en: "Accommodation" }, { id: class, es: "Una clase o actividad", en: "A class or activity" }] }
+  - { id: booking_pay, step: features, type: single, when: { active_features: [booking] }, label: { es: "¿Se paga al reservar?", en: "Is payment due when booking?" }, short: { es: "Pago de la reserva", en: "Payment on booking" }, options: [{ id: none, es: "No", en: "No" }, { id: deposit, es: "Una señal", en: "A deposit", adds: { care: [booking_pay] } }, { id: full, es: "Todo", en: "In full", adds: { care: [booking_pay] } }] }
+  - { id: members_who, step: features, type: single, when: { active_features: [members] }, label: { es: "¿Quién entrará en la zona privada?", en: "Who will have access to the private area?" }, short: { es: "Zona privada para", en: "Private area for" }, options: [{ id: clients, es: "Clientela", en: "Clients" }, { id: members, es: "Socios y socias", en: "Members" }, { id: students, es: "Alumnado", en: "Students" }, { id: team, es: "El equipo", en: "The team" }] }
+  - { id: members_join, step: features, type: single, when: { active_features: [members] }, label: { es: "¿Cómo se conseguirá el acceso?", en: "How will people get access?" }, short: { es: "Acceso", en: "Access" }, options: [{ id: open, es: "Registro libre", en: "Open sign-up" }, { id: invite, es: "Solo con invitación", en: "By invitation only" }] }
+  - { id: languages_list, step: features, type: text, when: { active_features: [languages] }, label: { es: "¿Qué idiomas y quién traducirá?", en: "Which languages, and who will translate?" }, short: { es: "Idiomas", en: "Languages" } }
+  - { id: newsletter_rate, step: features, type: single, when: { active_features: [newsletter] }, label: { es: "¿Cada cuánto enviarás el boletín?", en: "How often will you send the newsletter?" }, short: { es: "Boletín", en: "Newsletter" }, options: [{ id: weekly, es: "Cada semana", en: "Weekly" }, { id: monthly, es: "Cada mes", en: "Monthly" }, { id: occasional, es: "De vez en cuando", en: "Now and then" }] }
+  - { id: map_places, step: features, type: single, when: { active_features: [map] }, label: { es: "¿Qué mostrará el mapa?", en: "What will the map show?" }, short: { es: "Mapa", en: "Map" }, options: [{ id: one, es: "Un lugar", en: "One place" }, { id: several, es: "Varios lugares", en: "Several places" }, { id: area, es: "Una zona de servicio", en: "A service area" }] }
+  - { id: map_kind, step: features, type: single, when: { active_features: [map] }, label: { es: "¿Cómo será el mapa?", en: "What kind of map will it be?" }, short: { es: "Tipo de mapa", en: "Kind of map" }, options: [{ id: link, es: "Una imagen con un enlace para llegar", en: "An image with a link to directions" }, { id: interactive, es: "Interactivo, para moverse por él", en: "Interactive, to move around in" }] }
+  - { id: app_task, step: features, type: longtext, when: { active_features: [app] }, label: { es: "¿Qué problema resuelve tu herramienta?", en: "What problem does your tool solve?" }, short: { es: "Herramienta", en: "Tool" } }
+  - { id: app_accounts, step: features, type: single, when: { active_features: [app] }, label: { es: "¿Habrá cuentas de usuario?", en: "Will there be user accounts?" }, short: { es: "Cuentas de usuario", en: "User accounts" }, options: [{ id: "yes", es: "Sí", en: "Yes", adds: { legal: [privacy] } }, { id: "no", es: "No", en: "No" }, { id: unsure, es: "No lo sé", en: "I don't know" }] }
+  - { id: analytics, step: features, type: single, label: { es: "¿Quieres medir las visitas?", en: "Do you want to measure visits?" }, short: { es: "Medir las visitas", en: "Measuring visits" }, options: [{ id: "no", es: "No hace falta", en: "No need" }, { id: simple, es: "Solo lo básico, sin cookies", en: "Just the basics, without cookies" }, { id: detailed, es: "Con detalle, o para hacer publicidad", en: "In detail, or for advertising", adds: { legal: [privacy] } }] }
+
+  # 9. Estilo
+  - { id: style, step: style, type: single, top: true, missing: style, label: { es: "La sensación", en: "The feeling" }, short: { es: "Sensación", en: "Feeling" }, options: [{ id: sober, es: "Confianza: sobria y clara", en: "Trust: sober and clear", adds: { care: [sober] } }, { id: warm, es: "Cercanía: cálida y humana", en: "Closeness: warm and human", adds: { care: [warm] } }, { id: visual, es: "Admiración: las imágenes mandan", en: "Admiration: images lead the way", adds: { care: [visual] } }, { id: bold, es: "Sorpresa: atrevida y diferente", en: "Surprise: bold and different", adds: { care: [bold] } }, { id: inspire, es: "Lo dejo a tu inspiración", en: "I'll leave it to your inspiration" }] }
+  - { id: references, step: style, type: longtext, top: true, missing: references, label: { es: "Webs que te gustan y por qué", en: "Websites you like, and why" }, short: { es: "Webs que gustan", en: "Websites they like" } }
+  - { id: avoid, step: style, type: longtext, top: true, label: { es: "Lo que no quieres ver", en: "What you do not want to see" }, short: { es: "Evitar", en: "Avoid" } }
+
+  # 10. Material
+  - { id: ready, step: ready, type: multi, top: true, label: { es: "Lo que ya existe", en: "What already exists" }, short: { es: "Ya hay", en: "Already there" }, options: [{ id: logo, es: "Logotipo y colores", en: "Logo and colours" }, { id: texts, es: "Textos", en: "Written content" }, { id: photos, es: "Fotografías", en: "Photographs" }, { id: hosting, es: "Alojamiento contratado", en: "A hosting plan" }, { id: current, es: "Una web que quiero renovar", en: "A website I want to renew", adds: { care: [current] } }] }
+  - { id: current_url, step: ready, type: text, when: { ready: [current] }, label: { es: "¿Cuál es la web actual?", en: "What is the current website?" }, short: { es: "Web actual", en: "Current website" } }
+  - { id: current_keep, step: ready, type: longtext, when: { ready: [current] }, label: { es: "¿Qué conservarías y qué cambiarías?", en: "What would you keep, and what would you change?" }, short: { es: "Conservar y cambiar", en: "Keep and change" } }
+
+  # 11. Puesta en marcha
+  - { id: how, step: launch, type: single, top: true, missing: how, label: { es: "¿Quién la hará?", en: "Who will build it?" }, short: { es: "Quién la hará", en: "Who will build it" }, options: [{ id: self, es: "Yo, sin programar", en: "Me, without coding", doc: { es: "Quien rellena este documento, sin programar", en: "The author of this document, without coding" } }, { id: code, es: "Yo, programando", en: "Me, with code", doc: { es: "Quien rellena este documento, programando", en: "The author of this document, with code" } }, { id: delegate, es: "Con ayuda profesional", en: "With professional help", adds: { care: [delegate] } }, { id: unsure, es: "No lo sé", en: "I don't know" }] }
+  - { id: stack, step: launch, type: text, when: { how: [code] }, label: { es: "¿Con qué tecnologías te manejas?", en: "Which technologies are you comfortable with?" }, short: { es: "Tecnologías", en: "Technologies" } }
+  - { id: help, step: launch, type: multi, when: { how: [delegate] }, label: { es: "¿En qué necesitas ayuda?", en: "What do you need help with?" }, short: { es: "Ayuda con", en: "Help with" }, options: [{ id: design, es: "Diseño", en: "Design" }, { id: build, es: "Desarrollo", en: "Development" }, { id: content, es: "Textos y fotos", en: "Writing and photos" }, { id: care, es: "Mantenimiento", en: "Maintenance" }] }
+  - { id: updates, step: launch, type: single, top: true, missing: updates, label: { es: "¿Cada cuánto cambiará el contenido?", en: "How often will the content change?" }, short: { es: "Cambios", en: "Changes" }, options: [{ id: rarely, es: "Casi nunca", en: "Hardly ever" }, { id: monthly, es: "Alguna vez al mes", en: "A few times a month" }, { id: weekly, es: "Todas las semanas", en: "Every week", adds: { care: [weekly] } }] }
+  - { id: deadline, step: launch, type: text, top: true, missing: deadline, label: { es: "¿Hay alguna fecha importante?", en: "Is there an important date?" }, short: { es: "Fecha importante", en: "Important date" } }
+
+  # 12. Sueños
+  - { id: dream, step: dream, type: longtext, top: true, label: { es: "Cuéntalo con tus palabras", en: "Tell us in your own words" }, short: { es: "En sus palabras", en: "In their words" } }
+
+# Páginas habituales de cada tipo y catálogo completo. «by_type» cambia el nombre según el tipo.
+proposals:
+  portfolio: [home, work, about, contact]
+  presentation: [home, services, about, contact]
+  blog: [home, articles, topics, about]
+  shop: [home, catalogue, checkout, shipping, contact]
+  other: [home, about, contact]
+
+pages:
+  home: { es: "Inicio", en: "Home", blocks: [hero, intro, highlights, latest, reviews, clients, figures, video, cta] }
+  work: { es: "Trabajos", en: "Work", blocks: [list, filters, gallery, intro] }
+  work_item: { es: "Ficha de cada trabajo", en: "A page for each piece", blocks: [gallery, description, process, results, related] }
+  path: { es: "Trayectoria", en: "Experience", blocks: [timeline, figures, downloads] }
+  training: { es: "Formación", en: "Education", blocks: [timeline, downloads] }
+  services: { es: "Servicios", en: "Services", by_type: { presentation: { es: "Qué hacemos", en: "What we do" } }, blocks: [list, description, process, prices, faq, cta] }
+  about: { es: "Acerca de", en: "About", by_type: { portfolio: { es: "Sobre mí", en: "About me" }, presentation: { es: "Quiénes somos", en: "About us" } }, blocks: [story, values, team, timeline, clients, video] }
+  contact: { es: "Contacto", en: "Contact", blocks: [form, details, map, faq] }
+  place: { es: "Dónde estamos", en: "Find us", blocks: [details, map, gallery] }
+  faq: { es: "Preguntas frecuentes", en: "FAQ", blocks: [faq, form] }
+  cases: { es: "Casos", en: "Case studies", blocks: [list, results, reviews, clients] }
+  how: { es: "Cómo funciona", en: "How it works", blocks: [process, video, faq, cta] }
+  join: { es: "Participa", en: "Get involved", blocks: [intro, process, form, calendar, cta] }
+  schedule: { es: "Programa", en: "Schedule", blocks: [calendar, team, map, downloads] }
+  articles: { es: "Artículos", en: "Articles", blocks: [list, filters, latest, signup] }
+  topics: { es: "Temas", en: "Topics", blocks: [list, intro, highlights] }
+  writers: { es: "Quiénes escriben", en: "Our writers", blocks: [team, intro] }
+  start: { es: "Por dónde empezar", en: "Start here", blocks: [intro, highlights, process] }
+  catalogue: { es: "Catálogo", en: "Catalogue", blocks: [list, filters, prices, highlights] }
+  checkout: { es: "Carrito y pago", en: "Basket and checkout", blocks: [process, details, policy] }
+  shipping: { es: "Envíos y devoluciones", en: "Shipping and returns", blocks: [policy, prices, faq] }
+  orders: { es: "Cómo encargar", en: "How to order", blocks: [process, prices, form, gallery] }
+  access: { es: "Acceso a las compras", en: "Your purchases", blocks: [process, downloads, faq] }
+  terms: { es: "Condiciones de uso", en: "Terms of use", blocks: [policy, faq] }
+  search: { es: "Buscar", en: "Search", blocks: [filters, list, map] }
+  projects: { es: "Proyectos", en: "Projects", blocks: [list, filters, gallery, results] }
+  courses: { es: "Cursos", en: "Courses", blocks: [list, calendar, prices, reviews] }
+  rooms: { es: "Alojamientos o actividades", en: "Places to stay or things to do", blocks: [list, description, gallery, prices, calendar, map] }
+  card: { es: "Carta", en: "Menu", blocks: [list, prices, gallery, downloads] }
+  dates: { es: "Fechas y conciertos", en: "Dates and concerts", blocks: [calendar, list, map] }
+  origin: { es: "Origen", en: "Where it comes from", blocks: [story, process, gallery, map] }
+  transparency: { es: "Transparencia", en: "Transparency", blocks: [figures, downloads, policy] }
+
+blocks:
+  hero: { es: "Un mensaje de bienvenida", en: "A welcome message" }
+  intro: { es: "Una presentación breve", en: "A short introduction" }
+  highlights: { es: "Lo más destacado", en: "Highlights" }
+  latest: { es: "Últimas novedades", en: "Latest news" }
+  reviews: { es: "Opiniones", en: "Reviews" }
+  clients: { es: "Clientes o colaboradores", en: "Clients or partners" }
+  figures: { es: "Datos y cifras", en: "Facts and figures" }
+  video: { es: "Un vídeo", en: "A video" }
+  cta: { es: "Una invitación a dar el paso", en: "An invitation to take the next step" }
+  list: { es: "Un listado", en: "A list" }
+  filters: { es: "Filtros o buscador", en: "Filters or search" }
+  gallery: { es: "Una galería", en: "A gallery" }
+  description: { es: "Una explicación detallada", en: "A detailed explanation" }
+  process: { es: "El proceso, paso a paso", en: "The process, step by step" }
+  results: { es: "Los resultados", en: "The results" }
+  related: { es: "Contenido relacionado", en: "Related content" }
+  timeline: { es: "Una cronología", en: "A timeline" }
+  downloads: { es: "Documentos para descargar", en: "Documents to download" }
+  prices: { es: "Precios", en: "Prices" }
+  faq: { es: "Preguntas y respuestas", en: "Questions and answers" }
+  story: { es: "La historia", en: "The story" }
+  values: { es: "Los valores", en: "The values" }
+  team: { es: "Las personas", en: "The people" }
+  form: { es: "Un formulario", en: "A form" }
+  details: { es: "Dirección, teléfono y horario", en: "Address, phone and opening hours" }
+  map: { es: "Un mapa", en: "A map" }
+  calendar: { es: "Un calendario", en: "A calendar" }
+  signup: { es: "Alta en el boletín", en: "Newsletter sign-up" }
+  policy: { es: "Las condiciones", en: "The conditions" }
+
+approaches:
+  builder:
+    es: { title: "Un creador de webs visual", why: "Incluye el alojamiento y permite concentrarse en el contenido, sin programar. A cambio, se depende de esa plataforma: conviene comprobar qué se podría llevar uno si algún día se marcha.", examples: "Squarespace, Webflow, Wix, WordPress.com" }
+    en: { title: "A visual website builder", why: "It includes hosting and lets you focus on content, without code. In return, you depend on that platform: check what you could take with you if you ever leave.", examples: "Squarespace, Webflow, Wix, WordPress.com" }
+  static:
+    es: { title: "Una web estática", why: "Páginas ya preparadas, sin base de datos: cargan rápido, apenas necesitan mantenimiento y son baratas de alojar. Los cambios se hacen en archivos, así que hay que acordar quién los hará.", examples: "Jekyll, Hugo, Astro, Eleventy" }
+    en: { title: "A static website", why: "Pages prepared in advance, with no database: they load quickly, need little maintenance and are cheap to host. Changes are made in files, so agree on who will make them.", examples: "Jekyll, Hugo, Astro, Eleventy" }
+  cms:
+    es: { title: "Un gestor de contenidos", why: "Permite publicar y gestionar la web desde un panel, sin tocar código. Hay que contar con su mantenimiento: actualizaciones, copias de seguridad y pocos complementos, bien elegidos.", examples: "WordPress, Ghost, Drupal" }
+    en: { title: "A content management system", why: "It lets you publish and manage the website from a dashboard, without touching code. Plan for its upkeep: updates, backups and a few well-chosen plugins.", examples: "WordPress, Ghost, Drupal" }
+  shop:
+    es: { title: "Una plataforma de comercio electrónico", why: "Pagos, existencias, envíos y devoluciones ya están resueltos; no merece la pena construirlos desde cero para empezar. Conviene comparar las comisiones por venta, no solo la cuota mensual.", examples: "Shopify, WooCommerce, PrestaShop" }
+    en: { title: "An e-commerce platform", why: "Payments, stock, shipping and returns are already solved; they are not worth building from scratch to get started. Compare the fees per sale, not only the monthly price.", examples: "Shopify, WooCommerce, PrestaShop" }
+  custom:
+    es: { title: "Un desarrollo a medida", why: "Es más una aplicación que una web. Antes de construirla entera, conviene hacer un prototipo con una sola función y probarlo con personas reales.", examples: "Figma o Penpot para el prototipo; después, Django, Laravel, Rails o Next.js" }
+    en: { title: "Custom development", why: "This is more an application than a website. Before building all of it, prototype a single feature and test it with real people.", examples: "Figma or Penpot for the prototype; then Django, Laravel, Rails or Next.js" }
+
+# Marcador. Cada regla suma o resta puntos cuando se cumple su «when» («min» exige un número de respuestas;
+# «unless» la anula si se cumple alguna de sus condiciones). Solo puntúa lo contestado o confirmado: ninguna regla debe suponer nada.
+# points: [dificultad, coste, tiempo, legal]. Son relativos: no representan euros ni días.
+# Un marcador nunca baja de 0. El nivel sale de la suma de los cuatro.
+scoring:
+  axes:
+    difficulty: { es: "Dificultad", en: "Difficulty" }
+    cost: { es: "Coste", en: "Cost" }
+    time: { es: "Tiempo", en: "Time" }
+    legal: { es: "Legal", en: "Legal" }
+  full: 20 # puntos que llenan una barra
+  bands:
+    - { from: 0, es: "bajo", en: "low" }
+    - { from: 5, es: "medio", en: "medium" }
+    - { from: 10, es: "alto", en: "high" }
+    - { from: 15, es: "muy alto", en: "very high" }
+  levels:
+    - { from: 0, es: { name: "Sendero", hint: "Una persona, por fases", text: "Se recorre a pie: una persona puede publicarla por fases." }, en: { name: "Footpath", hint: "One person, in stages", text: "A walk: one person can publish it in stages." } }
+    - { from: 12, es: { name: "Camino", hint: "Con algo de planificación", text: "Conviene planificarla y dejar algo para una segunda fase." }, en: { name: "Track", hint: "With some planning", text: "Plan it and leave something for a second stage." } }
+    - { from: 26, es: { name: "Carretera", hint: "Mejor por etapas", text: "Mejor dividirla en etapas y empezar por lo imprescindible." }, en: { name: "Road", hint: "Best done in stages", text: "Split it into stages and start with the essentials." } }
+    - { from: 44, es: { name: "Autopista", hint: "Una obra mayor", text: "Una obra mayor: haz un prototipo, busca apoyo y revisa bien la parte legal." }, en: { name: "Motorway", hint: "Major works", text: "Major works: build a prototype, find support and check the legal side carefully." } }
+  rules:
+    - { when: { type: [portfolio] }, points: [1, 1, 1, 0], es: "Una web personal", en: "A personal website" }
+    - { when: { type: [presentation] }, points: [1, 1, 1, 0], es: "Una web de presentación", en: "An introductory website" }
+    - { when: { type: [blog] }, points: [1, 0, 1, 0], es: "Un blog que alimentar", en: "A blog to keep going" }
+    - { when: { type: [shop] }, points: [1, 1, 1, 1], es: "Una tienda que atender", en: "A shop to look after" }
+    - { when: { type: [other] }, points: [2, 1, 1, 0], es: "Una web poco habitual", en: "An unusual kind of website" }
+    - { when: { type: [other], subtype: [landing] }, points: [-1, -1, -1, 0], es: "Es una sola página", en: "It is a single page" }
+    - { when: { type: [other], subtype: [directory] }, points: [2, 1, 2, 0], es: "Hay que ordenar y buscar entre muchas fichas", en: "Many entries to organise and search" }
+    - { when: { type: [other], subtype: [community] }, points: [1, 1, 1, 3], es: "Otras personas publicarán contenido", en: "Other people will publish content" }
+    - { when: { practice: ["yes"] }, points: [0, 0, 0, 1], es: "Ofreces servicios de una profesión que puede estar regulada", en: "You offer services in a profession that may be regulated" }
+    - { when: { practice_reg: ["yes"] }, points: [0, 0, 0, 1], es: "Prestas un servicio que puede estar regulado", en: "You provide a service that may be regulated" }
+    - { when: { practice: ["no"] }, unless: { active_features: [form, booking, members, newsletter, shop], analytics: [detailed], map_kind: [interactive] }, points: [0, 0, 0, -1], es: "La web solo informa", en: "The website only informs" }
+    - { when: { specialty: [rural, hotel, apartment, camping, guide, activities] }, points: [0, 0, 0, 1], es: "El turismo tiene sus propios registros", en: "Tourism has its own registers" }
+    - { when: { others_work: ["yes"] }, points: [0, 0, 0, 1], es: "Publicarás obras de otras personas", en: "You will publish other people's work" }
+    - { when: { sector: [food], active_features: [shop] }, points: [0, 0, 1, 2], es: "Vender alimentos exige informar de los alérgenos", en: "Selling food means giving allergen information" }
+    - { when: { activity: ["yes"] }, points: [0, 0, 0, 1], es: "Forma parte de una actividad económica", en: "It is part of an economic activity" }
+    - { when: { activity: ["no"] }, unless: { active_features: [form, booking, members, newsletter, shop], analytics: [detailed], map_kind: [interactive] }, points: [0, 0, 0, -1], es: "No hay actividad económica", en: "There is no economic activity" }
+    - { when: { works: [many] }, points: [1, 0, 2, 0], es: "Muchos trabajos que preparar", en: "Many pieces to prepare" }
+    - { when: { authors: [several] }, points: [1, 0, 0, 0], es: "Varias personas publicando", en: "Several people publishing" }
+    - { when: { formats: [audio, video] }, points: [1, 2, 2, 0], es: "Producir audio o vídeo", en: "Producing audio or video" }
+    - { when: { comments: ["yes"] }, points: [1, 0, 1, 2], es: "Los comentarios son interacción: hay que moderarlos", en: "Comments are interaction: they need moderating" }
+    - { when: { catalogue: [some] }, points: [1, 1, 2, 0], es: "Un catálogo de tamaño medio", en: "A medium-sized catalogue" }
+    - { when: { catalogue: [many] }, points: [3, 2, 4, 0], es: "Un catálogo muy grande", en: "A very large catalogue" }
+    - { when: { move: ["yes"] }, points: [1, 1, 1, 0], es: "Traer los datos de otra plataforma", en: "Moving data from another platform" }
+    - { when: { shipping: [national] }, points: [1, 1, 1, 0], es: "Preparar envíos", en: "Handling shipping" }
+    - { when: { shipping: [eu] }, points: [1, 1, 1, 2], es: "Enviar a otros países de la UE", en: "Shipping to other EU countries" }
+    - { when: { shipping: [world] }, points: [2, 2, 2, 3], es: "Enviar a todo el mundo", en: "Shipping worldwide" }
+    - { when: { domain_status: [owned] }, points: [0, -1, -1, 0], es: "Ya tienes dominio", en: "You already have a domain" }
+    - { when: { domain_access: ["no", unsure] }, points: [0, 0, 1, 0], es: "Recuperar el acceso al dominio", en: "Recovering access to the domain" }
+    - { when: { contact_how: [direct] }, unless: { active_features: [form] }, points: [-1, 0, 0, 0], es: "El contacto es directo, sin formulario", en: "Contact is direct, with no form" }
+    - { when: { buy_how: [external] }, unless: { active_features: [shop] }, points: [-1, -1, -1, 0], es: "Otra plataforma se ocupa de cobrar", en: "Another platform takes the payments" }
+    - { when: { buy_how: [external], active_features: [shop] }, points: [2, 1, 2, 0], es: "Mantener a la par tu tienda y otras plataformas", en: "Keeping your shop and other platforms in step" }
+    - { when: { buy_how: [message, offline] }, unless: { active_features: [shop], buy_how: [external] }, points: [-1, -1, 0, 0], es: "La venta se cierra fuera de la web", en: "Sales are closed outside the website" }
+    - { when: { booking_how: [external] }, unless: { active_features: [booking] }, points: [-1, 0, -1, 0], es: "Otra plataforma lleva las reservas", en: "Another platform handles the bookings" }
+    - { when: { booking_how: [external], active_features: [booking] }, points: [2, 1, 2, 0], es: "Cuadrar los calendarios para no reservar dos veces", en: "Matching calendars to avoid double bookings" }
+    - { when: { booking_how: [direct] }, unless: { active_features: [booking], booking_how: [external] }, points: [-1, 0, 0, 0], es: "Se reserva hablando contigo, sin agenda en la web", en: "People book by talking to you, with no calendar on the website" }
+    - { when: { orders_how: [phone, external] }, points: [-1, 0, 0, 0], es: "Los pedidos de comida no pasan por la web", en: "Food orders do not go through the website" }
+    - { when: { tickets: [door, external] }, points: [-1, 0, 0, 0], es: "Las entradas se consiguen fuera de la web", en: "Tickets are obtained outside the website" }
+    - { when: { donations: [transfer, external] }, points: [-1, 0, 0, 0], es: "Las donaciones no pasan por la web", en: "Donations do not go through the website" }
+    - { when: { classes_where: [external, call] }, unless: { active_features: [members] }, points: [-1, 0, 0, 0], es: "Las clases usan una herramienta que ya existe", en: "Classes use an existing tool" }
+    - { when: { ads_where: [own] }, points: [1, 1, 2, 0], es: "Publicar y retirar tus anuncios en la web", en: "Adding and removing listings on your website" }
+    - { when: { ads_where: [portals, classifieds] }, unless: { ads_where: [own] }, points: [-1, 0, -1, 0], es: "Los anuncios viven en otros portales", en: "Listings live on other portals" }
+    - { min: { ads_where: 2 }, points: [1, 0, 1, 0], es: "Repetir los anuncios en varios sitios", en: "Repeating listings in several places" }
+    - { when: { media_where: [own] }, points: [2, 2, 1, 0], es: "Alojar tú el audio o el vídeo", en: "Hosting audio or video yourself" }
+    - { when: { media_where: [youtube, spotify, bandcamp, podcasts] }, unless: { media_where: [own] }, points: [0, -1, -1, 0], es: "Una plataforma aloja el audio o el vídeo", en: "A platform hosts the audio or video" }
+    - { min: { pages: 6 }, points: [1, 1, 2, 0], es: "Seis páginas o más", en: "Six pages or more" }
+    - { min: { pages: 9 }, points: [1, 1, 2, 0], es: "Nueve páginas o más", en: "Nine pages or more" }
+    - { when: { content_mode: [define] }, points: [0, 0, -1, 0], es: "Sabes qué quieres contar", en: "You know what you want to say" }
+    - { when: { nav_style: [compact, side] }, points: [1, 0, 0, 0], es: "Un menú menos habitual", en: "A less common menu" }
+    - { when: { nav_extras: [search] }, points: [1, 1, 1, 0], es: "Un buscador", en: "A search box" }
+    - { when: { active_features: [form] }, points: [1, 0, 1, 0], es: "Formulario de contacto", en: "Contact form" }
+    - { when: { active_features: [blog] }, points: [1, 1, 1, 0], es: "Sección de blog o noticias", en: "Blog or news section" }
+    - { when: { active_features: [gallery] }, points: [1, 0, 1, 0], es: "Galería", en: "Gallery" }
+    - { when: { active_features: [shop] }, points: [4, 4, 4, 4], es: "Cobrar en línea", en: "Taking payments online" }
+    - { when: { active_features: [booking] }, points: [3, 2, 2, 1], es: "Reservas o citas", en: "Bookings or appointments" }
+    - { when: { active_features: [members] }, points: [4, 3, 4, 2], es: "Una zona privada con usuarios", en: "A private area with users" }
+    - { when: { active_features: [languages] }, points: [2, 3, 3, 0], es: "Varios idiomas que mantener", en: "Several languages to maintain" }
+    - { when: { active_features: [newsletter] }, points: [1, 1, 1, 1], es: "Un boletín necesita permiso de quien lo recibe", en: "A newsletter needs its readers' permission" }
+    - { when: { active_features: [map] }, points: [1, 0, 0, 0], es: "Mapa y cómo llegar", en: "Map and directions" }
+    - { when: { map_kind: [link] }, points: [-1, 0, 0, 0], es: "El mapa es una imagen con un enlace", en: "The map is an image with a link" }
+    - { when: { map_kind: [interactive] }, points: [0, 0, 0, 1], es: "Un mapa interactivo externo puede usar cookies", en: "An external interactive map may use cookies" }
+    - { when: { analytics: [simple] }, points: [1, 0, 0, 0], es: "Medir las visitas sin cookies", en: "Measuring visits without cookies" }
+    - { when: { analytics: [detailed] }, points: [1, 0, 1, 2], es: "Medir las visitas con detalle", en: "Measuring visits in detail" }
+    - { when: { active_features: [app] }, points: [7, 7, 7, 3], es: "Una herramienta a medida", en: "A custom-built tool" }
+    - { when: { active_features: [form, booking, members, newsletter, shop] }, points: [0, 0, 1, 3], es: "Vas a recoger datos personales", en: "You will collect personal data" }
+    - { when: { data_kind: [health] }, points: [1, 0, 1, 4], es: "Pedirás datos de salud", en: "You will ask for health data" }
+    - { when: { data_kind: [minors] }, points: [0, 0, 1, 3], es: "Pedirás datos de menores", en: "You will ask for data about minors" }
+    - { when: { data_kind: [basic] }, unless: { data_kind: [health, minors] }, points: [0, 0, 0, -1], es: "Solo pides nombre y contacto", en: "You only ask for a name and contact details" }
+    - { when: { gallery_media: [videos, both] }, points: [0, 1, 1, 0], es: "Preparar y alojar vídeos", en: "Preparing and hosting videos" }
+    - { when: { booking_pay: [deposit, full] }, points: [1, 1, 1, 2], es: "Cobrar al reservar", en: "Taking payment on booking" }
+    - { when: { members_join: [open] }, points: [1, 0, 1, 1], es: "Cualquiera podrá registrarse", en: "Anyone will be able to sign up" }
+    - { when: { app_accounts: ["yes"] }, points: [2, 1, 2, 3], es: "Cuentas de usuario en tu herramienta", en: "User accounts in your tool" }
+    - { when: { style: [sober] }, points: [-1, 0, -1, 0], es: "Un diseño sobrio", en: "A sober design" }
+    - { when: { style: [visual] }, points: [1, 1, 1, 0], es: "Un diseño basado en imágenes", en: "An image-led design" }
+    - { when: { style: [bold] }, points: [2, 2, 2, 0], es: "Un diseño atrevido", en: "A bold design" }
+    - { when: { ready: [logo] }, points: [0, -1, -1, 0], es: "Ya tienes logotipo y colores", en: "You already have a logo and colours" }
+    - { when: { ready: [texts] }, points: [0, -1, -2, 0], es: "Ya tienes los textos", en: "You already have the written content" }
+    - { when: { ready: [photos] }, points: [0, -1, -1, 0], es: "Ya tienes fotografías", en: "You already have photographs" }
+    - { when: { ready: [hosting] }, points: [0, -1, 0, 0], es: "Ya tienes alojamiento", en: "You already have hosting" }
+    - { when: { ready: [current] }, points: [1, 0, 1, 0], es: "Mudar la web actual sin perder nada", en: "Moving the current website without losing anything" }
+    - { when: { how: [self] }, points: [1, -2, 1, 0], es: "La haces tú, sin programar", en: "You build it yourself, without coding" }
+    - { when: { how: [code] }, points: [2, -2, 2, 0], es: "La programas tú", en: "You code it yourself" }
+    - { when: { how: [delegate] }, points: [-2, 3, -1, 0], es: "Cuentas con ayuda profesional", en: "You have professional help" }
+    - { when: { updates: [rarely] }, points: [0, 0, -1, 0], es: "Apenas habrá cambios", en: "There will be few changes" }
+    - { when: { updates: [weekly] }, points: [0, 1, 2, 0], es: "Contenido nuevo cada semana", en: "New content every week" }
+
+# El orden de estas listas es el orden en que aparecen en el documento.
+missing:
+  name: { es: "Elegir un nombre", en: "Choose a name" }
+  audience: { es: "Describir a quién se dirige", en: "Describe who it is for" }
+  reach: { es: "Decidir hasta dónde quiere llegar", en: "Decide how far it should reach" }
+  action: { es: "Decidir qué debería hacer quien la visite", en: "Decide what visitors should do" }
+  pages: { es: "Decidir las páginas", en: "Decide on the pages" }
+  content: { es: "Decidir el contenido de las páginas", en: "Decide what the pages will say" }
+  nav: { es: "Decidir cómo será el menú", en: "Decide what the menu will be like" }
+  footer: { es: "Decidir cómo será el pie", en: "Decide what the footer will be like" }
+  style: { es: "Decidir qué sensación debe transmitir", en: "Decide what it should feel like" }
+  references: { es: "Buscar webs de referencia", en: "Look for reference websites" }
+  texts: { es: "Escribir los textos", en: "Write the content" }
+  photos: { es: "Reunir fotografías", en: "Gather photographs" }
+  logo: { es: "Definir logotipo y colores", en: "Define the logo and colours" }
+  domain_none: { es: "Elegir y registrar un dominio", en: "Choose and register a domain" }
+  domain_check: { es: "Comprobar si el dominio está libre y registrarlo", en: "Check whether the domain is available and register it" }
+  domain_access: { es: "Recuperar el acceso a la cuenta del dominio", en: "Recover access to the domain account" }
+  hosting: { es: "Elegir alojamiento", en: "Choose hosting" }
+  links: { es: "Reunir los enlaces a las plataformas externas", en: "Gather the links to the external platforms" }
+  export: { es: "Exportar productos, clientes y pedidos de la plataforma actual", en: "Export products, customers and orders from the current platform" }
+  how: { es: "Decidir quién la construirá", en: "Decide who will build it" }
+  updates: { es: "Calcular cada cuánto cambiará el contenido", en: "Work out how often the content will change" }
+  deadline: { es: "Decidir si hay una fecha límite", en: "Decide whether there is a deadline" }
+
+care:
+  sober: { es: "Mucho espacio, una tipografía legible y un solo color de acento.", en: "Plenty of space, a readable typeface and a single accent colour." }
+  warm: { es: "Caras reales, tonos naturales y textos que suenen a conversación.", en: "Real faces, natural tones and words that sound like conversation." }
+  visual: { es: "Pocas imágenes por pantalla, comprimidas en WebP o AVIF para que no frenen la carga.", en: "Few images per screen, compressed as WebP or AVIF so they do not slow loading." }
+  bold: { es: "Arriesgar en un solo elemento y dejar que la navegación siga siendo previsible.", en: "Take the risk in a single element and keep navigation predictable." }
+  mobile: { es: "Probarla primero en un móvil y recorrerla solo con el teclado.", en: "Test it on a phone first and browse it using only the keyboard." }
+  compact_nav: { es: "Un menú recogido esconde las páginas: mejor dejar a la vista el enlace más importante.", en: "A tucked-away menu hides the pages: keep the most important link in view." }
+  current: { es: "Anotar las páginas más visitadas y redirigir las direcciones antiguas a las nuevas.", en: "Note the most visited pages and redirect old addresses to the new ones." }
+  local: { es: "Decir en qué zona se trabaja y, si se recibe al público, mostrar dirección y horario.", en: "Say which area is covered and, if people can visit, show the address and opening hours." }
+  languages: { es: "Traducir páginas completas y enlazar cada una con su equivalente.", en: "Translate whole pages and link each to its counterpart." }
+  categories: { es: "Con tanto contenido harán falta categorías y un buscador.", en: "With this much content, categories and a search will be needed." }
+  media: { es: "Alojar el audio y el vídeo en un servicio especializado.", en: "Host audio and video on a specialised service." }
+  moderation: { es: "Reservar tiempo para moderar los comentarios.", en: "Set time aside to moderate comments." }
+  shipping: { es: "Revisar impuestos, plazos y devoluciones de los envíos fuera de España.", en: "Review taxes, delivery times and returns for shipping outside Spain." }
+  booking_pay: { es: "Elegir un servicio de reservas que admita pagos.", en: "Choose a booking service that accepts payments." }
+  channels: { es: "Comparar las comisiones de cada plataforma y comprobar qué datos de la clientela se conservan. La web puede ser el punto de encuentro que no depende de ellas.", en: "Compare each platform's fees and check which customer data you keep. Your website can be the meeting point that does not depend on them." }
+  weekly: { es: "Reservar un hueco fijo en el calendario para publicar.", en: "Keep a fixed slot in the calendar for publishing." }
+  delegate: { es: "Pedir por escrito que el dominio, las cuentas y los archivos queden a nombre de quien encarga la web.", en: "Ask in writing for the domain, accounts and files to be in the owner's name." }
+
+legal:
+  notice: { es: "Aviso legal con los datos del titular, si la web forma parte de una actividad económica.", en: "Legal notice identifying the owner, if the website is part of an economic activity." }
+  regulated: { es: "Si se ejerce una profesión regulada: colegio y número de colegiación, si los hay, y título.", en: "For regulated professions: professional body and membership number, if any, and qualification." }
+  privacy: { es: "Política de privacidad: qué datos se recogen, para qué y durante cuánto tiempo.", en: "Privacy policy: which data is collected, why and for how long." }
+  health: { es: "Los datos de salud tienen una protección especial: conviene pedir solo los imprescindibles.", en: "Health data has special protection: ask only for what is essential." }
+  minors: { es: "Si se recogen datos de menores, comprobar cuándo hace falta el consentimiento de sus padres o tutores.", en: "If data about minors is collected, check when consent from parents or guardians is needed." }
+  cookies: { es: "Consentimiento previo si se usan cookies que no sean necesarias, como las publicitarias: «Aceptar» y «Rechazar» igual de visibles, y nada instalado antes de decidir.", en: "Prior consent if non-essential cookies are used, such as advertising ones: “Accept” and “Reject” equally visible, and nothing installed before the choice is made." }
+  copyright: { es: "Permiso para publicar cada obra, fotografía o música que no sea propia.", en: "Permission to publish any artwork, photograph or music that is not your own." }
+  tourism: { es: "Comprobar si hay que mostrar un número de registro turístico y si las plataformas de alquiler piden otro para anunciarse.", en: "Check whether a tourism registration number must be shown, and whether rental platforms require another one to list." }
+  shop: { es: "Condiciones de compra, precio final con impuestos e información sobre el derecho de desistimiento. El botón final debe dejar claro que el pedido obliga a pagar y, desde el 25 de enero de 2027, la web debe ofrecer la función «desistir del contrato aquí» cuando exista ese derecho.", en: "Terms of sale, final price including taxes and information on the right of withdrawal. The final button must make clear that ordering means paying and, from 25 January 2027, the website must offer a “withdraw from contract here” function where that right applies." }
+  allergens: { es: "Información sobre alérgenos antes de la compra y en la entrega.", en: "Allergen information before purchase and on delivery." }
+  accessibility: { es: "Requisitos de accesibilidad del comercio electrónico: comprobar si se aplican a este caso.", en: "Accessibility requirements for e-commerce: check whether they apply in this case." }
+
+# Lo pendiente del cliente (.txt): solo lo que nadie más puede decidir, enviar, contratar o autorizar, y solo si es imprescindible.
+# Nada de lo que hace quien construye la web (formatos, pruebas, cookies, buscadores) ni de lo que ya se sabe por las respuestas.
+# Cada elemento es una frase breve que nombra lo que falta, sin casillas, pasos ni consejos.
+# Aparece si se cumple su «when» y ninguna condición de su «unless». Un «when» en forma de lista se cumple con cualquiera de
+# sus elementos. Además de las preguntas, se puede consultar «missing», «legal», «blocks» (lo marcado en el contenido de las
+# páginas) y «page_names» (las páginas elegidas que necesitan textos).
+# {campo} se sustituye por la respuesta; si no la hay, la frase no aparece.
+# Lo legal está contrastado con la LSSI (art. 10), el RGPD (arts. 9 y 13), la LOPDGDD (art. 7), la ley de consumidores
+# (arts. 97 a 108) y la Ley 11/2023. Revisado en diciembre de 2026.
+tasks:
+  decide:
+    es: "Por decidir"
+    en: "To be decided"
+    items:
+      - { when: { missing: [name] }, es: "El nombre de la web.", en: "The name of the website." }
+      - { when: { missing: [audience] }, es: "A quién se dirige.", en: "Who it is for." }
+      - { when: { missing: [action] }, es: "Qué debe conseguir: que te llamen, te compren, te lean…", en: "What it should achieve: calls, sales, readers…" }
+      - { when: { missing: [pages] }, es: "Qué páginas tendrá.", en: "Which pages it will have." }
+      - { when: [{ missing: [how] }, { how: [unsure] }], es: "Quién la construirá.", en: "Who will build it." }
+  send:
+    es: "Por enviar"
+    en: "To be sent"
+    items:
+      - { when: { missing: [logo] }, es: "El logotipo o, si no lo hay, la decisión de empezar solo con el nombre.", en: "The logo or, if there is none, the decision to start with just the name." }
+      - { when: { ready: [logo] }, es: "El logotipo, en su archivo original.", en: "The logo, as its original file." }
+      - { when: { help: [content] }, es: "La información para escribir los textos: qué ofreces, a quién y en qué condiciones.", en: "The information needed to write the content: what you offer, who for and on what terms." }
+      - { unless: { help: [content] }, es: "Los textos de estas páginas: {page_names}.", en: "The written content for these pages: {page_names}." }
+      - { when: { page_names: [null] }, unless: { help: [content] }, es: "Los textos de la web.", en: "The written content for the website." }
+      - { when: { active_features: [languages] }, es: "Los textos traducidos.", en: "The translated content." }
+      - { when: { missing: [photos] }, unless: { help: [content] }, es: "Las fotografías.", en: "The photographs." }
+      - { when: { ready: [photos] }, es: "Las fotografías que ya tienes, en su tamaño original.", en: "The photographs you already have, at their original size." }
+      - { when: { type: [portfolio] }, es: "Los trabajos que se enseñarán, con su título, su año y una breve explicación.", en: "The work to be shown, with its title, year and a short explanation." }
+      - { when: { active_features: [gallery] }, unless: { type: [portfolio] }, es: "Las imágenes o los vídeos de la galería, ya elegidos.", en: "The images or videos for the gallery, already chosen." }
+      - { when: [{ blocks: [video] }, { formats: [video] }, { media_where: [youtube] }], es: "Los vídeos o sus enlaces.", en: "The videos or their links." }
+      - { when: [{ formats: [audio] }, { media_where: [spotify, bandcamp, podcasts] }], es: "Los audios o sus enlaces.", en: "The audio or its links." }
+      - { when: { active_features: [blog] }, es: "Las primeras publicaciones.", en: "The first posts." }
+      - { when: [{ blocks: [details] }, { nav_extras: [phone] }, { footer_items: [contact, hours] }, { subtype: [local] }, { contact_how: [direct, both] }], es: "El teléfono y el correo que serán públicos.", en: "The phone number and email address that will be public." }
+      - { when: [{ blocks: [details] }, { footer_items: [hours] }, { subtype: [local] }], es: "La dirección y el horario.", en: "The address and opening hours." }
+      - { when: { active_features: [map] }, unless: { blocks: [details], subtype: [local] }, es: "Las direcciones o la zona que mostrará el mapa.", en: "The addresses or area the map will show." }
+      - { when: { active_features: [form] }, es: "El correo que recibirá los mensajes del formulario.", en: "The email address that will receive the form messages." }
+      - { when: { active_features: [booking] }, es: "Los horarios disponibles y las normas de cancelación de las reservas.", en: "The available times and the cancellation rules for bookings." }
+      - { when: [{ type: [shop] }, { active_features: [shop] }], unless: { tickets: [own], donations: [own] }, es: "La ficha de cada producto o servicio: nombre, descripción, precio con impuestos y existencias.", en: "The details of each product or service: name, description, price including taxes and stock." }
+      - { when: { shipping: [national, eu, world] }, es: "Los gastos de envío por destino.", en: "The shipping costs by destination." }
+      - { when: [{ prices: ["yes", from] }, { blocks: [prices] }], es: "Los precios que se mostrarán.", en: "The prices to be shown." }
+      - { when: { blocks: [team] }, es: "El nombre, el cargo y una breve presentación de cada persona.", en: "Each person's name, role and a short introduction." }
+      - { when: { blocks: [reviews] }, es: "Las opiniones reales que se publicarán.", en: "The real reviews to be published." }
+      - { when: { blocks: [clients] }, es: "Los logotipos de clientes o colaboradores.", en: "The logos of clients or partners." }
+      - { when: { blocks: [figures] }, es: "Los datos y cifras que se mostrarán, con su fuente.", en: "The facts and figures to be shown, with their source." }
+      - { when: { blocks: [faq] }, es: "Las preguntas más habituales y sus respuestas.", en: "The most common questions and their answers." }
+      - { when: { blocks: [calendar] }, es: "Las fechas del calendario.", en: "The calendar dates." }
+      - { when: { blocks: [downloads] }, es: "Los documentos que se podrán descargar.", en: "The documents people can download." }
+      - { when: { cv_download: ["yes"] }, es: "El currículum en PDF, sin datos privados.", en: "The CV as a PDF, without private data." }
+      - { when: [{ nav_extras: [social] }, { footer_items: [social] }], es: "Los enlaces a tus redes sociales.", en: "The links to your social media." }
+      - { when: { missing: [links] }, es: "Los enlaces a las plataformas externas.", en: "The links to the external platforms." }
+      - { when: { missing: [export] }, es: "Los productos, clientes y pedidos exportados de la plataforma actual.", en: "The products, customers and orders exported from the current platform." }
+  accounts:
+    es: "Cuentas a tu nombre"
+    en: "Accounts in your name"
+    items:
+      - { when: { missing: [domain_none] }, es: "Un dominio, elegido y registrado.", en: "A domain, chosen and registered." }
+      - { when: { missing: [domain_check], domain_status: [wanted] }, es: "El dominio {domain}, registrado si está libre.", en: "The domain {domain}, registered if available." }
+      - { when: { missing: [domain_check], domain: [null] }, es: "El dominio que prefieras, registrado si está libre.", en: "The domain you prefer, registered if available." }
+      - { when: { missing: [domain_access] }, es: "El acceso a la cuenta del dominio, recuperado.", en: "Access to the domain account, recovered." }
+      - { when: { missing: [hosting] }, es: "El alojamiento, contratado.", en: "A hosting plan." }
+      - { when: { ready: [hosting], how: [delegate] }, es: "El acceso al alojamiento para quien construya la web, sin enviar contraseñas.", en: "Hosting access for whoever builds the website, without sending passwords." }
+      - { when: { ready: [current], how: [delegate] }, es: "El acceso a la web actual para quien construya la nueva, sin enviar contraseñas.", en: "Access to the current website for whoever builds the new one, without sending passwords." }
+      - { when: { active_features: [shop] }, es: "Una cuenta para recibir los pagos.", en: "An account to receive the payments." }
+      - { when: { active_features: [newsletter] }, es: "Una cuenta en el servicio que enviará el boletín.", en: "An account with the service that will send the newsletter." }
+  legal:
+    es: "Datos legales y permisos"
+    en: "Legal details and permissions"
+    items:
+      - when: [{ legal: [notice], activity: ["yes", "no"] }, { legal: [notice], type: [shop] }]
+        es: "Para el aviso legal: nombre o razón social, NIF, domicilio, correo, teléfono y, si existen, datos registrales y autorización administrativa."
+        en: "For the legal notice: full or company name, tax number (NIF), address, email, phone and, if any, registry details and administrative licence."
+      - when: { legal: [notice], activity: [unsure, null] }
+        unless: { type: [shop] }
+        es: "Si la web forma parte de una actividad económica y, en ese caso, los datos del titular: nombre o razón social, NIF, domicilio, correo, teléfono y, si existen, datos registrales y autorización administrativa."
+        en: "Whether the website is part of an economic activity and, if so, the owner's details: full or company name, tax number (NIF), address, email, phone and, if any, registry details and administrative licence."
+      - { when: { legal: [regulated] }, es: "Si tu profesión está regulada: título, país donde se obtuvo, colegio profesional y número de colegiación.", en: "If your profession is regulated: qualification, country where it was issued, professional body and membership number." }
+      - { when: { legal: [privacy] }, es: "Para la política de privacidad: quién responde de los datos y cuánto tiempo se guardarán.", en: "For the privacy policy: who is responsible for the data and how long it will be kept." }
+      - { when: { legal: [health] }, es: "Qué datos de salud son imprescindibles.", en: "Which health data is essential." }
+      - { when: { legal: [minors] }, es: "Cómo autorizarán los padres o tutores el uso de datos de menores de 14 años.", en: "How parents or guardians will authorise the use of data about children under 14." }
+      - { when: { legal: [shop] }, es: "Para las condiciones de compra: plazos y forma de entrega, quién paga las devoluciones y dónde reclamar.", en: "For the terms of sale: delivery times and method, who pays for returns and where to complain." }
+      - { when: [{ legal: [shop], subtype: [custom] }, { legal: [shop], sector: [food, hospitality] }], es: "Qué productos no admiten devolución por ser a medida o caducar con rapidez.", en: "Which products cannot be returned because they are made to measure or spoil quickly." }
+      - { when: { legal: [allergens] }, es: "Los alérgenos de cada producto.", en: "The allergens in each product." }
+      - { when: { legal: [accessibility] }, es: "El número de empleados y el volumen de negocio anual, para saber si se aplican los requisitos de accesibilidad.", en: "The number of employees and annual turnover, to know whether the accessibility requirements apply." }
+      - { when: { legal: [tourism] }, es: "El número de registro turístico, si tu actividad lo necesita.", en: "The tourism registration number, if your activity requires one." }
+      - { when: { legal: [copyright] }, es: "El permiso por escrito para publicar cada obra ajena.", en: "Written permission to publish each piece of other people's work." }
+      - { es: "El permiso de los autores de las imágenes y de las personas reconocibles.", en: "Permission from the authors of the images and from recognisable people." }
