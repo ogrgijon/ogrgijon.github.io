@@ -12,7 +12,7 @@
   {% endif %}
   <link rel="preload" href="{{ '/assets/fonts/source-serif-4-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/source-sans-3.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.reading_room %}<link rel="stylesheet" href="{{ '/assets/css/reading-room.css' | relative_url }}">{% endif %}
   {% if page.tradition_page %}<link rel="stylesheet" href="{{ '/assets/css/tradition.css' | relative_url }}">{% endif %}
   {% if page.github_project or page.url contains '/projects/' %}<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">{% endif %}

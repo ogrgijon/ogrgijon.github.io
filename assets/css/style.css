@@ -394,3 +394,41 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 760px) { .site-header.is-slim .header-inner { min-height: 0; } }
 html { scroll-padding-top: 70px; }
 @media (prefers-reduced-motion: reduce) { .site-header, .header-inner, .wordmark-icon { transition: none; } }
+.article-body .article-more { width: 100%; max-width: 47rem; margin: 2.25rem auto; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.5); }
+.article-body .article-more > summary { cursor: pointer; padding: 1rem 1.25rem; color: #8f3d28; font-family: var(--sans); font-weight: 750; }
+.article-body .article-more[open] > summary { border-bottom: 1px solid var(--line); }
+.article-body .article-more > :not(summary) { padding-inline: 1.25rem; }
+
+/* Cierre de año: índice por meses, fotos, cifras y tarjetas */
+.article-body .yr-nav { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 82ch; margin: 2rem auto; font-family: var(--sans); font-size: .9em; }
+.article-body .yr-nav a { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: #eeece5; color: var(--ink); text-decoration: none; }
+.article-body .yr-nav a:hover { border-color: var(--accent); }
+.article-body .yr-nav b { margin-right: .25rem; color: var(--accent); }
+.article-body .yr-when { display: block; margin-bottom: .35rem; color: var(--accent); font-size: .62em; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.article-body h2 { clear: both; }
+.article-body .yr-photo { max-width: 82ch; margin: 1.75rem auto 2rem; }
+.article-body .yr-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.article-body .yr-photo figcaption { margin-top: .5rem; color: var(--muted); font-family: var(--sans); font-size: .85em; line-height: 1.5; }
+.article-body .yr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; max-width: 82ch; margin: 2rem auto; padding: 0; list-style: none; clear: both; }
+.article-body .yr-stats li { margin: 0; padding: 1.1rem 1rem; border-top: 3px solid var(--accent); border-radius: 0 0 12px 12px; background: #eeece5; font-family: var(--sans); line-height: 1.35; }
+.article-body .yr-stats strong { display: block; color: var(--accent); font-family: var(--serif); font-size: 2.3em; font-weight: 600; line-height: 1.1; }
+.article-body ul.yr-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; padding: 0; list-style: none; }
+.article-body ul.yr-cards li { margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.7); font-size: .92em; line-height: 1.6; }
+.article-body .article-more { clear: both; }
+@media (min-width: 900px) {
+  .article-body .yr-photo--right, .article-body .yr-photo--left { width: 44ch; }
+  .article-body .yr-photo--right { float: right; margin: .25rem max(0px, calc(50% - 41ch)) 1.25rem 2rem; }
+  .article-body .yr-photo--left { float: left; margin: .25rem 2rem 1.25rem max(0px, calc(50% - 41ch)); }
+}
+@media (min-width: 900px) { .article-body ul.yr-cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
+/* Cada foto conserva su proporción y se escala al ancho disponible */
+.article-body .yr-photo img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+.article-body > p.yr-quote { clear: none; margin: 1.75rem auto 2rem; color: var(--accent); font-size: clamp(1.3em, 2vw, 1.55em); line-height: 1.4; }
+.article-body > p.yr-quote strong { font-weight: 600; }
+.article-body > p.yr-slogan { clear: both; margin: 2.5rem auto; padding: 2rem 1.25rem; border-radius: 12px; background: #eeece5; color: var(--ink); font-size: 1.15em; text-align: center; border-top: 3px solid var(--accent); }
+.article-body > p.yr-slogan strong { display: block; margin-top: .5rem; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 600; line-height: 1.15; }
+.article-body ul.yr-stats:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .article-body ul.yr-stats:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
+.article-body > p.yr-impact { clear: both; margin: 2rem auto; padding: 1.1rem 1.25rem; border-radius: 12px; background: #eeece5; font-size: 1.02em; line-height: 1.7; }
+.article-body > p.yr-impact > strong:first-child { display: block; margin-bottom: .25rem; color: var(--accent); font-family: var(--sans); font-size: .76em; letter-spacing: .12em; text-transform: uppercase; }
+.article-body > p.yr-thanks { margin: 0 auto 2rem; padding: 1.5rem 0; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); font-size: clamp(1.15em, 1.4vw, 1.28em); line-height: 1.75; }
